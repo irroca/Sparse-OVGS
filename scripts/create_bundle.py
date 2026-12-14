@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 EXTRAS = (
     "RESTORE.md", ".gitattributes", "scripts/fetch_public.py", "scripts/replay_scores.py",
-    "scripts/verify_archive.py", "scripts/create_bundle.py",
+    "scripts/verify_archive.py", "scripts/create_bundle.py", "scripts/reproduce_test.py",
+    "provenance/stage4/README.md", "provenance/stage4/scripts/verify_stage4.py",
     "provenance/checkpoint-paths.csv", "provenance/deliveries.csv", "provenance/experiment.sha256",
     "provenance/observed.lock", "provenance/original-stage4-models.sha256", "provenance/platform.txt",
     "provenance/prior-versions.zip", "provenance/public-derived.sha256", "provenance/public-content.sha256",

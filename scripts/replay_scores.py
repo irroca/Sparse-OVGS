@@ -22,10 +22,10 @@ def load(path):
 
 
 @torch.no_grad()
-def replay(outputs, destination, compare):
+def replay(outputs, destination, compare, scenes=None):
     cache = outputs / "stage4/predictions"
     count = fields = 0
-    for key in ["old6", "old12", *(f"ycbv_{i}" for i in range(48, 54))]:
+    for key in scenes or ["old6", "old12", *(f"ycbv_{i}" for i in range(48, 54))]:
         code = [load(outputs / features(key) / f"s{i}/dual.pt") for i in range(3)]
         for view in range(1 if key.startswith("old") else 6):
             item = load(cache / key / f"input{view}.pt")

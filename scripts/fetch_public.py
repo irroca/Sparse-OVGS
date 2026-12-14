@@ -82,11 +82,24 @@ def content_hash(path):
                 h.update(array.tobytes())
     else:
         with Image.open(path) as im:
+            if path.parent.parent.name.startswith("ycbv_"):
+                h.update(repr((im.size, im.mode)).encode())
             h.update(im.convert("RGB").tobytes())
     return h.hexdigest()
 
 
-def prepare(lerf, ycb, offline):
+def verify_derived(base, name, digest, portable):
+    path = base / name
+    try:
+        check(path, digest)
+    except ValueError:
+        if name not in portable or content_hash(path) != portable[name]:
+            raise
+        return "content"
+    return "bytes"
+
+
+def prepare(lerf, ycb, offline, test_only=False):
     # All conversion, including regenerated click JSON and split metadata, is isolated.
     with TemporaryDirectory(dir=ROOT / "cache") as folder:
         work = Path(folder)
@@ -115,45 +128,43 @@ def prepare(lerf, ycb, offline):
                 run(f"src/{script}.py", *([] if offline else ["--download"]))
             run("src/ycbv_clicks.py")
             run("src/ycbv_clicks.py", "--reclicks")
+        elif test_only:
+            run("src/prepare_stage4_test.py", *([] if offline else ["--download"]))
         for sub in ("configs", "results"):
             for item in (work / sub).rglob("*.json"):
                 rel = item.relative_to(work)
                 if item.read_bytes() != (ROOT / rel).read_bytes():
                     raise ValueError(f"Historical metadata differs: {rel}")
         portable = manifest("provenance/public-content.sha256")
-        def verify(base, name, digest):
-            path = base / name
-            try:
-                check(path, digest)
-            except ValueError:
-                if name not in portable or content_hash(path) != portable[name]:
-                    raise
         selected = {}
         for name, digest in manifest("provenance/public-derived.sha256").items():
             is_ycb = "/ycbv_" in name
-            if (ycb if is_ycb else lerf):
-                verify(work, name, digest)
+            test_scene = name.startswith(("data/stage4/ycbv_52/", "data/stage4/ycbv_53/"))
+            if (ycb if is_ycb else lerf) or (test_only and test_scene):
+                verify_derived(work, name, digest, portable)
                 if (ROOT / name).exists():
-                    verify(ROOT, name, digest)
+                    verify_derived(ROOT, name, digest, portable)
                 selected[name] = digest
         for name, digest in selected.items():
             dst = ROOT / name
             if not dst.exists():
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 os.link(work / name, dst)
-            verify(ROOT, name, digest)
+            verify_derived(ROOT, name, digest, portable)
         print("Verified derived inputs:", len(selected))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     groups = ("lerf", "ycb", "models", "vggt", "code")
-    parser.add_argument("groups", nargs="+", choices=(*groups, "all"))
+    parser.add_argument("groups", nargs="+", choices=(*groups, "test", "sam", "all"))
     parser.add_argument("--offline", action="store_true", help="Reuse local sources and disable downloads")
     args = parser.parse_args()
     jobs = set(groups if "all" in args.groups else args.groups)
     for directory in (".research", "cache"):
         (ROOT / directory).mkdir(exist_ok=True)
+    if "sam" in jobs and "code" not in jobs:
+        checkout("sam2", REVS["sam2"], args.offline)
     if "code" in jobs:
         for name, rev in REVS.items():
             checkout(name, rev, args.offline)
@@ -161,7 +172,7 @@ def main():
         if name == "data/lerf_ovs.zip":
             if "lerf" in jobs:
                 download(LERF, name, digest, args.offline)
-        elif "models" in jobs:
+        elif "models" in jobs or ("sam" in jobs and name == "weights/sam2.1_hiera_tiny.pt"):
             url = (HF + "/openai/clip-vit-base-patch16/resolve/main/" + Path(name).name
                    if name.startswith("weights/clip/") else SAM)
             download(url, name, digest, args.offline)
@@ -169,8 +180,8 @@ def main():
         if not args.offline:
             subprocess.run([sys.executable, "-B", "scripts/download_vggt.py"], cwd=ROOT, check=True)
         check(ROOT / "weights/vggt.pt", manifest("logs/sha256.txt")["weights/vggt.pt"])
-    if jobs & {"lerf", "ycb"}:
-        prepare("lerf" in jobs, "ycb" in jobs, args.offline)
+    if jobs & {"lerf", "ycb", "test"}:
+        prepare("lerf" in jobs, "ycb" in jobs, args.offline, "test" in jobs)
 
 
 if __name__ == "__main__":

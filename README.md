@@ -1,5 +1,38 @@
 # 稀疏视角下的开放词汇 3D Gaussian Splatting
 
+## 克隆后复现
+
+仓库包含 **42 份正式 3DGS 模型和 104 份正式实例特征权重**，可直接复验结果。公开数据、基础模型和第三方代码按需下载。[迁移指南](RESTORE.md) · [权重与训练记录](provenance/checkpoint-paths.csv) · [完整实验报告](docs/final-report.pdf)
+
+### 无 GPU，直接检查归档并复算结果
+
+在仓库根目录用 Python 3.11 或更高版本运行，无需联网或安装第三方包。
+
+```bash
+python3 scripts/verify_archive.py --tables
+```
+
+程序先验证原实验文件，再从逐项记录重建 32 张表。安装 NumPy、Pillow、OpenCV 后可用 `--all-tables` 重建全部 34 张表。直接打开 [夹具与杯子对照](results/stage4/editor/clamp/index.html) 或 [六图编辑器](results/stage3/editor/toys6/index.html) 即可离线体验。
+
+### 有 NVIDIA GPU，从权重重跑最终测试
+
+已验证环境为 Linux x86-64、Python 3.12、CUDA Toolkit 13.0、L40。首次编译 gsplat 需要 nvcc 和 g++，下载数据需要 curl。以下命令在克隆目录内执行。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install uv==0.13.15
+uv pip install -r requirements.lock
+source scripts/env.sh
+CUDA_VISIBLE_DEVICES=0 python scripts/reproduce_test.py
+```
+
+默认自动获取 YCB-V 52、53 号场景所需的公开数据分段，约 129 MB。程序读取已保存的点击证据和实例特征，重新计算选择得分，用自训 3DGS 模型渲染留出视角，逐行核对 16,200 条记录。锁定测试集的固定阈值投影 IoU 应为 **53.3410%**。输出在新建的 `cache/test-*/` 目录中，原实验文件保持不变。
+
+- 需要从 RGB 图片和固定点击坐标重新生成提示掩码时，运行 `python scripts/reproduce_test.py --sam`，自动获取 SAM 2.1 Tiny 和对应代码。此模式复用训练时的自动区域和自训权重。
+- 默认模式逐字段检查所有记录。`--sam` 模式逐项检查固定阈值 IoU，并将其他差异写入 `differences.json`。加上 `--strict` 可要求所有字段完全一致。本次 L40 复验中，重新生成提示后固定阈值 IoU 全部一致，12 行等数量对照的 IoU 有变化，AP 最大绝对差小于 0.000001。
+- 已准备好资源时可加 `--offline`。只有需要所有数据和外部模型时才运行 `python scripts/fetch_public.py all`。复验最终测试无需重训，也不需要 VGGT 或 CLIP。
+
 ## 最终交付 · 稀疏视角下的三维实例选择与编辑
 
 [阅读完整实验报告](docs/final-report.html) · [下载离线演示包](results/stage4/sparse-ovgs-demo.zip) · [PDF 版](docs/final-report.pdf) · [Markdown 原文](docs/final-report.md) · [前三阶段技术附录](docs/stage1-3-review.html)
@@ -16,16 +49,9 @@
 
 最终测试的 36 个模拟正点中，相对旧模型 34 次改善、1 次持平、1 次下降。标注外误选像素平均减少 52.50%，其他已标注物体上的误选略增。固定阈值下，不训练实例特征的强对照也达到 52.76%。按直接反投影的选择数量重排时，零先验对照更强。相关限制、反例和复现命令见总报告第 8 至 12 节。所有定量分数都是已标定相机下的二维投影指标。
 
-[第四阶段协议](docs/stage4-protocol.md) · [选型后测试规则](docs/stage4-test-protocol.md) · [汇总](results/stage4/summary.csv) · [逐提示](results/stage4/by_prompt.csv) · [核心算法](src/support.py) · [重跑评测](scripts/stage4.sh)
+[第四阶段协议](docs/stage4-protocol.md) · [选型后测试规则](docs/stage4-test-protocol.md) · [汇总](results/stage4/summary.csv) · [逐提示](results/stage4/by_prompt.csv) · [核心算法](src/support.py) · [重跑最终测试](scripts/reproduce_test.py)
 
-```bash
-# 本地复算和检查第四阶段，Python 标准库即可
-python3 scripts/verify_stage4.py
-python3 src/stage4_report.py
-python3 scripts/stage4_figure.py
-```
-
-快照核验请在重新训练前执行。第四阶段更新了项目说明、导入文档、在线服务和浏览器测试。[第三阶段原版四个文件](results/stage4/stage3-originals.zip)已归档，核验程序会在内存中读取它们并比对原清单，不会覆盖现行代码。离线演示包请先解压，可直接打开 comparison/index.html 和 toys6/index.html。
+完整四阶段的历史运行说明与校验器保存在 [原交付目录](provenance/stage4/)。若需校验包含 YCB-V 开发、验证、测试输入的旧清单，请先运行 `python scripts/fetch_public.py ycb`，再运行 `python scripts/verify_stage4.py`。以下是各研究阶段的说明。原训练脚本可能覆盖同名运行记录或依赖未归档的缓存，请在独立副本中训练新模型。
 
 ## 项目终点 · 视觉多模态算法实习
 
@@ -78,9 +104,9 @@ python3 src/stage2_report.py
 
 已知标定的 6 / 12 视角重建、SAM 2.1 区域生成、CLIP 文本检索、可见性融合、置信度对照、留出视角渲染、逐高斯改色与隐藏。所有评测都是图像级。前两阶段尚未实现同类实例身份学习、空间指令解析、遮挡补洞或独立的三维实例评测。当前是自建诊断基线，不能声称复现了 SparseLGS 官方成绩。
 
-本地目录保存代码、协议、逐查询结果和案例。服务器目录为 `/workspace/sparse-ovgs-20261212`，其中 `outputs/` 还保留模型、点云、深度、预测图与训练日志。服务器原有项目、数据和 Python 环境均未作为实验输入。
+自训模型和实验记录随 Git 仓库一同分发。公开输入和可重建缓存不纳入版本控制。
 
-## 复现
+## 第一阶段的训练流程
 
 在项目根目录执行。已验证环境为 Linux x86_64、Python 3.12、CUDA Toolkit 13.0、NVIDIA L40、PyTorch 2.9.1+cu130 和 gsplat 1.5.3。首次编译需要 nvcc 和 g++。环境激活脚本把缓存留在项目目录内。已部署服务器可以直接从第二步开始。
 
