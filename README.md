@@ -1,8 +1,13 @@
-# 稀疏视角下的开放词汇 3D Gaussian Splatting
+# Sparse-OVGS · 稀疏视角下的开放词汇 3D Gaussian Splatting
 
 ## 克隆后复现
 
 仓库包含 **42 份正式 3DGS 模型和 104 份正式实例特征权重**，可直接复验结果。公开数据、基础模型和第三方代码按需下载。[迁移指南](RESTORE.md) · [权重与训练记录](provenance/checkpoint-paths.csv) · [完整实验报告](docs/final-report.pdf)
+
+```bash
+git clone https://github.com/irroca/Sparse-OVGS.git
+cd Sparse-OVGS
+```
 
 ### 无 GPU，直接检查归档并复算结果
 
