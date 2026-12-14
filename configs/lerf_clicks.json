@@ -1,0 +1,10 @@
+{
+  "figurines": {
+    "rubber duck with hat": [63, 407, 192],
+    "rubber duck with buoy": [217, 138, 74],
+    "green apple": [11, 67, 224],
+    "red apple": [114, 437, 270],
+    "green toy chair": [63, 243, 105],
+    "red toy chair": [63, 327, 92]
+  }
+}

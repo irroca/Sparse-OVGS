@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次点选，换个视角 · 三维编辑对比实验</title>
+<!-- include base-css -->
+<style>
+:root{--ink:#162d34;--faint:#53676d;--teal:#006b61;--rule:#d8e2df;--paper:#fff;--tint:#ecf5f2}
+body{background:#f4f7f6}
+main{width:min(94%,1230px);padding:20px 0}
+header{margin-bottom:16px;padding-bottom:14px;border-color:#cbd8d5}
+h1{font-size:23px;letter-spacing:0}.brand svg{height:39px;width:39px}
+.brand{gap:14px}.subtitle{font:inherit;font-size:13px;line-height:1.55;letter-spacing:0;color:var(--faint)}
+header .row{gap:16px}#sceneName,.step{font:600 12px ui-monospace,monospace;letter-spacing:.03em}
+#sceneName{padding-right:15px;border-right:1px solid #c3d1ce}
+.flag{font-size:12px;font-weight:600;color:var(--teal);display:inline-flex;gap:6px;align-items:center}
+.flag:before{content:"";width:6px;height:6px;border-radius:50%;background:#0e977c}
+.work{grid-template-columns:minmax(0,1fr) 320px;gap:22px}
+.board{margin-bottom:10px}.board h2{font-size:14px}.board small{font-size:12px}
+#methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#methods button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;text-align:left;padding:11px 14px;border-radius:10px;border-color:var(--rule);font-variant-numeric:tabular-nums}
+#methods button[aria-pressed=true]{color:white;border-color:#005e54;background:#005e54}
+#methods button[aria-pressed=false]:hover{border-color:var(--teal)}
+#methods b{font-weight:600;font-size:14px}
+#methods strong{font-size:21px;letter-spacing:-.03em;font-family:ui-monospace,monospace}
+#methods small{grid-column:1/-1;color:var(--faint);font-size:12px}
+#methods button[aria-pressed=true] small{color:#d3f2e8}
+#methods button[aria-pressed=true] b:before{content:"✓";margin-right:6px}
+.camera{margin-bottom:10px}.camera button,.camera select{min-height:33px;padding:6px 10px;font-size:13px}
+#camera{min-width:166px;color:var(--ink)}
+#stamp{top:auto;bottom:12px}
+#stamp[data-state=normal]::before{background:#d9e3df}
+.stage{border-radius:9px;box-shadow:0 1px 2px #00191118}
+aside{overflow:hidden}aside section{padding:15px 17px}
+#cases{display:flex;gap:6px;margin-bottom:11px}
+#cases button{flex:1;font-size:14px;padding:6px 9px;min-height:35px}
+#sourceImage{position:relative;display:block;overflow:hidden;padding:0;width:100%;aspect-ratio:4/3;border:none;border-radius:7px;background:#182a32}
+#sourceImage img{display:block;width:100%;height:100%;object-fit:contain}
+#sourceImage:hover img{opacity:.87}
+#sourceDot{position:absolute;transform:translate(-50%,-50%);border:2.5px solid #ffdc43;border-radius:50%;box-shadow:0 0 0 1px #372a1e,0 1px 7px #261800a6;width:21px;height:21px;display:grid;place-items:center}
+#sourceDot:after{content:"";width:5px;height:5px;background:#ffdc43;border-radius:50%}
+#sourceMeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+#sourceMeta .link{font-size:12px}
+#explain{font-size:13px;line-height:1.65;color:var(--ink);background:#edf5f2;border-left:3px solid #82b8a9;padding:8px 11px;margin:10px 0 0;border-radius:0 6px 6px 0}
+#count{font-size:16px}#selection{margin:0 0 12px}
+#textInfo{margin:7px 0 0;font-size:12px;line-height:1.55}
+#notice{min-height:34px;font-size:12px;margin-top:10px}
+#resetAll{margin-right:9px}
+#localControls{margin-top:12px}.threshold{margin-top:0}
+.actions button{min-height:35px;padding:6px}
+.legend{font-size:12px;margin-bottom:0}
+footer{display:flex;gap:20px;justify-content:space-between;margin:14px 0 0;padding-top:11px;font-size:12px}
+a{color:var(--teal);white-space:nowrap}
+#back{min-height:25px;color:var(--teal);padding:0 1px;border:0;background:none;font-size:13px}
+#quick{font-size:13px}
+@media(min-width:1024px) and (max-height:900px){main{width:min(95%,1180px);padding-top:12px}header{padding-bottom:10px;margin-bottom:13px}.work{gap:18px}#methods{margin-bottom:10px}#methods button{padding-block:8px}}
+@media(max-width:1100px){.work{gap:15px;grid-template-columns:minmax(0,1fr) 292px}#methods button{padding:8px 10px;gap:4px}#methods b{font-size:13px}#methods strong{font-size:17px}#methods small{font-size:11px}aside section{padding:13px 14px}}
+@media(max-width:970px){#methods button{display:flex;flex-direction:column;align-items:start;gap:2px}#methods strong{font-size:19px}.subtitle{font-size:12px}.subtitle:before{content:"离线重放 · ";color:var(--teal)}header .row{gap:6px;align-items:flex-end;flex-direction:column}#sceneName{border:0;padding:0}header .flag{display:none}.board{flex-wrap:wrap;gap:1px}.camera{gap:6px}#methods{gap:6px}.camera button{padding-inline:8px}}
+@media(max-width:880px){.work{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}section+section{border-left:1px solid var(--rule);border-top:0}#methods button{display:grid;grid-template-columns:1fr auto;align-items:center}#methods strong{font-size:18px}.legend{margin-top:8px}.subtitle{font-size:12px}.work{gap:12px}main{width:94%;padding-top:14px}h1{font-size:20px}footer{display:block}footer a{display:inline-block;margin-top:8px}}
+@media(max-width:640px){#methods button{display:flex;align-items:start;padding:8px;gap:2px}#methods button[aria-pressed=true] b:before{display:none}#methods small{font-size:11px;white-space:normal;text-wrap:balance}#methods b{font-size:12px}#methods strong{font-size:18px}#methods{gap:5px;margin-bottom:9px}.brand{gap:7px}.brand svg{display:none}#modelSize{display:none}#sceneName{font-size:11px;white-space:nowrap}.subtitle{font-size:11px}h1{font-size:18px}header{gap:5px;margin-bottom:9px;padding-bottom:10px}.board{margin-bottom:6px}.board h2{font-size:13px}.board small{font-size:11px}.camera button{min-height:33px}#camera{min-width:0;font-size:13px}aside{grid-template-columns:minmax(0,1fr)}section+section{border:0;border-top:1px solid var(--rule)}#stamp{font-size:11px;bottom:6px;left:6px}.legend{gap:2px;line-height:1.6}.camera{margin-bottom:7px}.work{gap:9px}}
+@media(max-width:365px){#methods b{font-size:11px}#methods strong{font-size:15px}#methods small{font-size:10px}#methods button{padding:7px 5px}#sceneName{display:none}#compare,#resetCamera{font-size:12px;padding-inline:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 2 37 11 20 20 3 11Z" fill="#c0e4da"/><path d="M3 11v18l17 9V20Zm34 0v18l-17 9"/>
+      <circle cx="29" cy="25" r="4" fill="#006b61" stroke="none"/>
+    </svg>
+    <div><h1>一次点选，换个视角</h1><div class="subtitle">同一次点击，三种方法会选中哪些高斯？</div></div>
+  </div>
+  <div class="row"><span class="flag">离线重放</span><b id="sceneName"></b><span id="modelSize" class="muted"></span></div>
+</header>
+<div class="work">
+<div class="viewer">
+  <div class="line board">
+    <h2>留出帧 1724 的编辑投影 IoU</h2><small>点击切换方法 · 高斯和像素阈值均为 0.50</small>
+  </div>
+  <div id="methods" role="group" aria-label="切换预计算的选择方法">
+    <button id="direct" aria-pressed="false"><b>直接反投影</b><strong></strong><small></small></button>
+    <button id="dual" aria-pressed="false"><b>实例特征融合</b><strong></strong><small></small></button>
+    <button id="supported" aria-pressed="false"><b>空间约束与共视</b><strong></strong><small></small></button>
+  </div>
+<!-- include camera -->
+  <div class="legend"><span>拖动旋转 · 右键平移 · 滚轮推拉</span><span id="sceneStatus">青色高亮选区 · 点画面可本地快选</span></div>
+</div>
+<aside>
+  <section>
+    <div class="line"><h2><span class="step">01</span>重放训练图上的点击</h2><button class="link" id="replay">重新选取</button></div>
+    <div id="cases" role="group" aria-label="切换案例">
+      <button id="clamp" aria-pressed="false">横放夹具</button>
+      <button id="mug" aria-pressed="false">杯子</button>
+    </div>
+    <button id="sourceImage" title="在三维场景查看点击相机" aria-label="查看点击相机">
+      <img id="source" alt="训练图上的正点"><span id="sourceDot"></span>
+    </button>
+    <div id="sourceMeta"><span id="location"></span><button class="link" id="back">查看留出帧</button></div>
+    <p id="explain"></p>
+  </section>
+  <section>
+    <div class="line"><h2><span class="step">02</span>编辑三维选区</h2><div><button class="link" id="resetAll" disabled>全部还原</button><button id="clear" class="link">清除选区</button></div></div>
+    <div id="selection">
+      <div class="line"><span id="count" aria-live="polite">0 个高斯</span><label class="check"><input type="checkbox" id="highlight" checked>高亮选区</label></div>
+      <div id="localControls" hidden>
+        <div class="line threshold"><label for="threshold">本地点选余弦阈值</label><output id="thresholdValue" for="threshold">0.80</output></div>
+        <input type="range" id="threshold" min=".01" max="1" step=".01" value=".8">
+      </div>
+      <p class="muted" id="textInfo"></p>
+    </div>
+<!-- include palette -->
+    <small id="notice" role="status"></small>
+  </section>
+</aside>
+</div>
+<footer><div>两次正点均预先计算，离线页面不运行 SAM。上方指标来自种子 0 的留出帧 1724，切换相机与本地编辑不会重算。标注外误选按所有物体可见标注并集以外的像素统计。隐藏不补洞，刷新清空操作。</div>
+  <a href="dataset_info.md">YCB-Video 数据与许可</a></footer>
+</main>
+<!-- include gl -->
+  const methods=['direct','dual','supported'];
+  const names=Object.fromEntries(methods.map(key=>[key,$(key).querySelector('b').textContent]));
+  const notice=s=>$('notice').textContent=s;
+  const history=[];
+  let example=scene.examples[0],method='supported',field=null,label='',count=0,edits=0,pointMode=false;
+  function cameraChanged(){
+    const current=$('camera').selectedIndex;
+    $('back').disabled=current===0&&presetPose&&zoom===1;
+  }
+  function refresh(){
+    const hl=$('highlight').checked&&count&&!original;
+    $('stamp').textContent=original?'原始重建':hl?label+'  ·  高亮':edits?'编辑后':'原始重建';
+    $('stamp').dataset.state=hl?'highlight':'normal';
+    $('stamp').hidden=false;
+    $('compare').textContent=original?'返回编辑':'查看原始';
+    $('compare').setAttribute('aria-pressed',String(original));
+    $('count').textContent=fmt(count)+' 个高斯';
+    $('undo').disabled=!history.length;
+    $('resetAll').disabled=!edits;
+    $('clear').disabled=$('highlight').disabled=!field;
+    $('localControls').hidden=!pointMode;
+    $('sceneStatus').textContent=pointMode?'本地快选 · 点击方法返回预计算结果':
+      '单击画面按特征快选 · 拖动时选区保持不变';
+    for(const k of methods) $(k).setAttribute('aria-pressed',String(!!field&&!pointMode&&method===k));
+    for(const id of ['paint','hide','restore']) $(id).disabled=!count||original;
+    dirtyColors=true;
+    request();
+  }
+  function threshold(){
+    const cut=pointMode?Number($('threshold').value):.5;
+    $('thresholdValue').textContent=cut.toFixed(2);
+    count=0;
+    for(let i=0;i<n;i++){
+      marked[i]=field&&field[i]>=cut?1:0;
+      count+=marked[i];
+    }
+    original=false;
+    $('highlight').checked=true;
+    $('textInfo').textContent=!field?'点击上方方法恢复重放，或点场景快选。':
+      pointMode?'当前为本地特征快选，不对应上方的评测分数。':
+      '预计算选区 · 高斯得分达到 0.50 即选中。';
+    notice(!field?'已清除选区，之前的编辑仍然保留。':edits?'之前的编辑已保留。可点“全部还原”清空。':
+      count?'青色为高亮预览，改色或隐藏会同步到各视角。':'未选中高斯，请尝试其他位置。');
+    refresh();
+  }
+  function select(scores,name,byPoint=false){
+    field=scores;label=name;pointMode=byPoint;
+    threshold();
+  }
+  function replay(){
+    const item=example.methods[method];
+    select(decode(item.scores,n),example.title+'  /  '+names[method]);
+    if(count!==item.selected) throw Error('重放选中数量与评测记录不符');
+  }
+  function show(target){
+    example=target;
+    for(const ex of scene.examples) $(ex.id).setAttribute('aria-pressed',String(example===ex));
+    for(const key of methods){
+      const m=example.methods[key];
+      $(key).querySelector('strong').textContent=(100*m.iou).toFixed(2)+'%';
+      $(key).querySelector('small').textContent='标注外误选 '+fmt(m.bg)+' 像素';
+    }
+    $('location').textContent='相机 '+example.source+' · 正点 ('+example.x+', '+example.y+')';
+    $('source').src=example.image;
+    $('source').alt=example.title+'的训练图，黄色圆圈为正点';
+    $('sourceDot').style.left=(100*(example.x+.5)/W)+'%';
+    $('sourceDot').style.top=(100*(example.y+.5)/H)+'%';
+    $('explain').textContent=example.support===0?
+      '切换到“实例特征融合”，观察墙面误选。其余 5 张图均未匹配到夹具，第三种方法只靠空间约束去除远处高斯。':
+      '其余 5 张训练图中有 '+example.support+' 张匹配到杯子。切换三种方法，观察杯子后方的背景误选和杯柄遗漏。';
+    replay();
+  }
+  for(const ex of scene.examples) $(ex.id).onclick=()=>show(ex);
+  for(const key of methods) $(key).onclick=()=>{method=key;replay();};
+  $('sourceImage').onclick=()=>setCamera(example.source+1);
+  $('back').onclick=()=>setCamera(0);
+  $('replay').onclick=replay;
+  $('clear').onclick=()=>select(null,'');
+  $('threshold').oninput=threshold;
+  $('highlight').onchange=()=>{original=false;refresh();};
+  $('compare').onclick=()=>{original=!original;refresh();};
+<!-- include actions -->
+  setCamera(0);
+  show(example);
+  new ResizeObserver(request).observe(canvas);
+}
+</script>
+<script src="./scene.js"></script>
+<script>
+try{start(window.OVGS);}
+catch(e){error('无法显示重放，请检查同目录下的 scene.js 及 WebGL 2 支持。'+e.message);console.error(e);}
+</script>
+</body>
+</html>

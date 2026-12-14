@@ -1,0 +1,17 @@
+{"scale": 1.0830317060760672, "median_baseline": 1.164563536643982, "views": 6, "points": 60000, "predicted": true, "seed": 0, "drop_quantile": 0.2, "offload": true, "peak_allocated_gib": 3.266254425048828, "height": 378, "width": 504, "elapsed_s": 14.218943352345377}
+{'step': 1, 'frame': 5, 'loss': 0.28711044788360596, 'sample_psnr': 12.286413192749023}
+{'step': 250, 'frame': 0, 'loss': 0.023155519738793373, 'sample_psnr': 30.206275939941406}
+{'step': 500, 'frame': 3, 'loss': 0.033108487725257874, 'sample_psnr': 28.58883285522461}
+{'step': 750, 'frame': 0, 'loss': 0.013821660540997982, 'sample_psnr': 34.155250549316406}
+{'step': 1000, 'frame': 3, 'loss': 0.022076578810811043, 'sample_psnr': 31.00963592529297}
+{'step': 1200, 'frame': 3, 'loss': 0.022738516330718994, 'sample_psnr': 31.039649963378906}
+train PSNR 32.99370606740316 elapsed 10.60962102515623
+frame_00000.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/0.npz (38 regions)
+frame_00001.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/1.npz (41 regions)
+frame_00002.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/2.npz (55 regions)
+frame_00003.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/3.npz (46 regions)
+frame_00004.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/4.npz (39 regions)
+frame_00005.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6_verify/tmpv9k7v2ap/pending/5.npz (27 regions)
+Scene data/stage3/toys6_verify, geometry outputs/stage3/toys6_verify/vggt6.npz, training views 6, held-out views 0
+toys6_verify photos {'mode': 'dual', 'seed': 0, 'steps': 300, 'dim': 16, 'parameters': 960000, 'trace': [{'step': 50, 'loss': 1.30799400806427, 'compact': 0.3185967803001404, 'nce': 0.9893972277641296, 'grad': 0.5344644784927368}, {'step': 100, 'loss': 0.2569825351238251, 'compact': 0.10898146033287048, 'nce': 0.14800110459327698, 'grad': 0.060341257601976395}, {'step': 150, 'loss': 0.2034280002117157, 'compact': 0.08344059437513351, 'nce': 0.11998739838600159, 'grad': 0.04758195951581001}, {'step': 200, 'loss': 0.15698286890983582, 'compact': 0.06798843294382095, 'nce': 0.08899443596601486, 'grad': 0.03765645995736122}, {'step': 250, 'loss': 0.1580815613269806, 'compact': 0.06513772904872894, 'nce': 0.09294381737709045, 'grad': 0.03784247115254402}, {'step': 300, 'loss': 0.13739949464797974, 'compact': 0.059177372604608536, 'nce': 0.0782221183180809, 'grad': 0.03273835778236389}], 'train_s': 2.719386558048427, 'peak_mib': 89.11376953125, 'updated': 57334, 'trained_views': 6, 'gaussian_prep_s': 2.1176176951266825, 'valid_regions': [36, 40, 54, 42, 38, 27], 'scene': 'toys6_verify', 'setting': 'photos', 'frames': [0, 1, 2, 3, 4, 5], 'prep_s': 0.15406810538843274, 'regions': [36, 41, 55, 46, 39, 27]}
+Open results/stage3/editor/toys6_verify/index.html

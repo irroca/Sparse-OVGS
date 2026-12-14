@@ -1,0 +1,8 @@
+{
+  "pairs": 56,
+  "best": 0.7580471224112786,
+  "top1": 0.5583895672520962,
+  "concordant": 37,
+  "non_tied": 51,
+  "within_query_agreement": 0.7254901960784313
+}

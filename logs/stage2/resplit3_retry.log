@@ -1,0 +1,21 @@
+{"center_rmse": 0.37552539045097755, "center_rmse_over_median_baseline": 0.07948133062878199, "drop_quantile": 0.2, "elapsed_s": 16.976431577000767, "median_angle_deg": 0.726956119763972, "median_relative_baseline_error": 0.010482524726919129, "median_relative_focal_error": 0.008589327335357666, "offload": false, "peak_allocated_gib": 6.773574352264404, "points": 60000, "predicted": false, "scale": 5.294885434803197, "seed": 0, "views": 12}
+{'step': 1, 'frame': 49, 'loss': 0.27786630392074585, 'sample_psnr': 10.9552583694458}
+{'step': 250, 'frame': 276, 'loss': 0.0634693130850792, 'sample_psnr': 24.723236083984375}
+{'step': 500, 'frame': 58, 'loss': 0.0472681000828743, 'sample_psnr': 25.679039001464844}
+{'step': 750, 'frame': 1, 'loss': 0.032100409269332886, 'sample_psnr': 27.176090240478516}
+{'step': 1000, 'frame': 1, 'loss': 0.029375147074460983, 'sample_psnr': 27.968503952026367}
+{'step': 1200, 'frame': 133, 'loss': 0.03166285157203674, 'sample_psnr': 28.618375778198242}
+train PSNR 29.506783803304035 elapsed 14.482705796137452
+frame_00002.png -> outputs/stage2/new12/figurines/regions/1.npz (39 regions)
+frame_00121.png -> outputs/stage2/new12/figurines/regions/120.npz (61 regions)
+frame_00213.png -> outputs/stage2/new12/figurines/regions/212.npz (20 regions)
+frame_00059.png -> outputs/stage2/new12/figurines/regions/58.npz (50 regions)
+frame_00174.png -> outputs/stage2/new12/figurines/regions/173.npz (45 regions)
+frame_00257.png -> outputs/stage2/new12/figurines/regions/256.npz (42 regions)
+frame_00050.png -> outputs/stage2/new12/figurines/regions/49.npz (34 regions)
+frame_00078.png -> outputs/stage2/new12/figurines/regions/77.npz (47 regions)
+frame_00134.png -> outputs/stage2/new12/figurines/regions/133.npz (47 regions)
+frame_00205.png -> outputs/stage2/new12/figurines/regions/204.npz (18 regions)
+frame_00238.png -> outputs/stage2/new12/figurines/regions/237.npz (42 regions)
+frame_00277.png -> outputs/stage2/new12/figurines/regions/276.npz (31 regions)
+ready figurines

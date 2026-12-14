@@ -1,0 +1,217 @@
+channel,method,frame,query,neighbor,edit_bleed,area,base_area,area_tie,target_pixels,neighbor_pixels,target_recall,neighbor_coverage,equal_target_recall,equal_neighbor_coverage
+click,direct,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1588,1588,0,1569,1963,0.9120458891013384,0.0,0.9120458891013384,0.0
+click,direct,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,1872,1872,0,1963,1569,0.9398879266428936,0.0,0.9398879266428936,0.0
+click,direct,frame_00041.png,green apple,red apple,0.0,1459,1459,0,1947,2058,0.7493579866461222,0.0,0.7493579866461222,0.0
+click,direct,frame_00041.png,red apple,green apple,0.0,1491,1491,0,2058,1947,0.7103984450923226,0.0,0.7103984450923226,0.0
+click,sam,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1588,1588,0,1569,1963,0.9120458891013384,0.0,0.9120458891013384,0.0
+click,sam,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,598,1872,0,1963,1569,0.304635761589404,0.0,0.5690269994905757,0.0
+click,sam,frame_00041.png,green apple,red apple,0.0,1463,1459,0,1947,2058,0.751412429378531,0.0,0.7493579866461222,0.0
+click,sam,frame_00041.png,red apple,green apple,0.0,1932,1491,0,2058,1947,0.892128279883382,0.0,0.7230320699708455,0.0
+click,mask_pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,2550,1588,0,1569,1963,0.9910771191841937,0.0,0.7884002549394519,0.0
+click,mask_pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,2064,1872,0,1963,1569,0.9658685685175752,0.0,0.9240957717778909,0.0
+click,mask_pull,frame_00041.png,green apple,red apple,0.0,1686,1459,0,1947,2058,0.8613251155624037,0.0,0.7493579866461222,0.0
+click,mask_pull,frame_00041.png,red apple,green apple,0.0,5005,1491,0,2058,1947,0.9737609329446064,0.0,0.716715257531584,0.0
+click,point_pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,2534,1588,0,1569,1963,0.9910771191841937,0.0,0.7903123008285532,0.0
+click,point_pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,2065,1872,0,1963,1569,0.9663779928680591,0.0,0.9240957717778909,0.0
+click,point_pull,frame_00041.png,green apple,red apple,0.0,1688,1459,0,1947,2058,0.8628659476117103,0.0,0.7493579866461222,0.0
+click,point_pull,frame_00041.png,red apple,green apple,0.0,4877,1491,0,2058,1947,0.9718172983479106,0.0,0.717201166180758,0.0
+click,mask_contrast,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,715,1588,0,1569,1963,0.45124282982791586,0.0,0.9318036966220523,0.0
+click,mask_contrast,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,1105,1872,0,1963,1569,0.521141110545084,0.0,0.7916454406520632,0.0
+click,mask_contrast,frame_00041.png,green apple,red apple,0.0,1092,1459,0,1947,2058,0.559322033898305,0.0,0.733949666153056,0.0
+click,mask_contrast,frame_00041.png,red apple,green apple,0.0,1266,1491,0,2058,1947,0.6059280855199223,0.0,0.7035957240038873,0.0
+click,point_contrast,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,716,1588,0,1569,1963,0.45251752708731674,0.0,0.8151688973868706,0.0
+click,point_contrast,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,550,1872,0,1963,1569,0.2801833927661742,0.0,0.522159959246052,0.0
+click,point_contrast,frame_00041.png,green apple,red apple,0.0,1044,1459,0,1947,2058,0.5341551104262968,0.0,0.7334360554699538,0.0
+click,point_contrast,frame_00041.png,red apple,green apple,0.0,1194,1491,0,2058,1947,0.5709426627793974,0.0,0.7001943634596696,0.0
+click,mask_dual_pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,2282,1588,0,1569,1963,0.9808795411089866,0.0,0.8693435309114086,0.0
+click,mask_dual_pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,2066,1872,0,1963,1569,0.9617931737137035,0.0,0.9240957717778909,0.0
+click,mask_dual_pull,frame_00041.png,green apple,red apple,0.0,1798,1459,0,1947,2058,0.9193631227529533,0.0,0.7493579866461222,0.0
+click,mask_dual_pull,frame_00041.png,red apple,green apple,0.0,2155,1491,0,2058,1947,0.9572400388726919,0.0,0.7244897959183674,0.0
+click,point_dual_pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,2226,1588,0,1569,1963,0.9789674952198852,0.0,0.8820905035054175,0.0
+click,point_dual_pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,2064,1872,0,1963,1569,0.9612837493632196,0.0,0.9240957717778909,0.0
+click,point_dual_pull,frame_00041.png,green apple,red apple,0.0,1794,1459,0,1947,2058,0.9173086800205444,0.0,0.7493579866461222,0.0
+click,point_dual_pull,frame_00041.png,red apple,green apple,0.0,2127,1491,0,2058,1947,0.95578231292517,0.0,0.7244897959183674,0.0
+click,mask_dual,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1008,1588,0,1569,1963,0.6226896112173359,0.0,0.9222434671765456,0.0
+click,mask_dual,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,1375,1872,0,1963,1569,0.6581762608252675,0.0,0.8451349974528782,0.0
+click,mask_dual,frame_00041.png,green apple,red apple,0.0,1346,1459,0,1947,2058,0.6913199794555727,0.0,0.7473035439137135,0.0
+click,mask_dual,frame_00041.png,red apple,green apple,0.0,1420,1491,0,2058,1947,0.684645286686103,0.0,0.7157434402332361,0.0
+click,point_dual,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1003,1588,0,1569,1963,0.6175908221797323,0.0,0.7731038878266412,0.0
+click,point_dual,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,587,1872,0,1963,1569,0.29903209373408046,0.0,0.48497198166072336,0.0
+click,point_dual,frame_00041.png,green apple,red apple,0.0,1295,1459,0,1947,2058,0.6640986132511556,0.0,0.7467899332306112,0.0
+click,point_dual,frame_00041.png,red apple,green apple,0.0,1250,1491,0,2058,1947,0.6044703595724004,0.0,0.7123420796890184,0.0
+conditioned,direct,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1588,1588,0,1569,1963,0.9120458891013384,0.0,0.9120458891013384,0.0
+conditioned,direct,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,598,598,0,1963,1569,0.304635761589404,0.0,0.304635761589404,0.0
+conditioned,direct,frame_00041.png,green apple,red apple,0.0,1463,1463,0,1947,2058,0.751412429378531,0.0,0.751412429378531,0.0
+conditioned,direct,frame_00041.png,red apple,green apple,0.0,1932,1932,0,2058,1947,0.892128279883382,0.0,0.892128279883382,0.0
+conditioned,shrink,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1073,1588,0,1569,1963,0.6692160611854685,0.0,0.9273422562141491,0.0
+conditioned,shrink,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,571,598,0,1963,1569,0.2908813041263372,0.0,0.304635761589404,0.0
+conditioned,shrink,frame_00041.png,green apple,red apple,0.0,1328,1463,0,1947,2058,0.6820749871597329,0.0,0.751412429378531,0.0
+conditioned,shrink,frame_00041.png,red apple,green apple,0.0,1775,1932,0,2058,1947,0.8513119533527697,0.0,0.9101068999028182,0.0
+conditioned,random,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1106,1588,0,1569,1963,0.6902485659655831,0.0,0.9330783938814532,0.0
+conditioned,random,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,572,598,0,1963,1569,0.2913907284768212,0.0,0.304635761589404,0.0
+conditioned,random,frame_00041.png,green apple,red apple,0.0,1364,1463,0,1947,2058,0.7005649717514124,0.0,0.7508988186954288,0.0
+conditioned,random,frame_00041.png,red apple,green apple,0.0,1826,1932,0,2058,1947,0.8712342079689018,0.0,0.9076773566569485,0.0
+conditioned,pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1436,1588,0,1569,1963,0.8795411089866156,0.0,0.9292543021032504,0.0
+conditioned,pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,587,598,0,1963,1569,0.29903209373408046,0.0,0.304635761589404,0.0
+conditioned,pull,frame_00041.png,green apple,red apple,0.0,1442,1463,0,1947,2058,0.7406266050333847,0.0,0.751412429378531,0.0
+conditioned,pull,frame_00041.png,red apple,green apple,0.0,1933,1932,0,2058,1947,0.8999028182701652,0.0,0.8994169096209913,0.0
+conditioned,contrast,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1408,1588,0,1569,1963,0.868706182281708,0.0,0.935627788400255,0.0
+conditioned,contrast,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,584,598,0,1963,1569,0.29750382068262865,0.0,0.304635761589404,0.0
+conditioned,contrast,frame_00041.png,green apple,red apple,0.0,1444,1463,0,1947,2058,0.7416538263995891,0.0,0.751412429378531,0.0
+conditioned,contrast,frame_00041.png,red apple,green apple,0.0,1913,1932,0,2058,1947,0.8969873663751214,0.0,0.902818270165209,0.0
+conditioned,dual_pull,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1458,1588,0,1569,1963,0.887189292543021,0.0,0.9273422562141491,0.0
+conditioned,dual_pull,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,583,598,0,1963,1569,0.2969943963321447,0.0,0.304635761589404,0.0
+conditioned,dual_pull,frame_00041.png,green apple,red apple,0.0,1454,1463,0,1947,2058,0.7467899332306112,0.0,0.751412429378531,0.0
+conditioned,dual_pull,frame_00041.png,red apple,green apple,0.0,1962,1932,0,2058,1947,0.8994169096209913,0.0,0.8935860058309038,0.0
+conditioned,dual,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.0,1417,1588,0,1569,1963,0.8718929254302104,0.0,0.9381771829190567,0.0
+conditioned,dual,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.0,587,598,0,1963,1569,0.29903209373408046,0.0,0.304635761589404,0.0
+conditioned,dual,frame_00041.png,green apple,red apple,0.0,1446,1463,0,1947,2058,0.7426810477657936,0.0,0.751412429378531,0.0
+conditioned,dual,frame_00041.png,red apple,green apple,0.0,1900,1932,0,2058,1947,0.8940719144800777,0.0,0.9013605442176871,0.0
+conditioned,prior,frame_00041.png,rubber duck with hat,rubber duck with buoy,0.007641365257259297,1553,1588,0,1569,1963,0.9247928616953474,0.003056546102903719,0.9362651370299554,0.004075394803871625
+conditioned,prior,frame_00041.png,rubber duck with buoy,rubber duck with hat,0.16698534098151688,2359,598,0,1963,1569,0.8665308201732043,0.07329509241555131,0.2980132450331126,0.0
+conditioned,prior,frame_00041.png,green apple,red apple,0.0,1874,1463,0,1947,2058,0.9075500770416025,0.0,0.7498715973292245,0.0
+conditioned,prior,frame_00041.png,red apple,green apple,0.0,2353,1932,0,2058,1947,0.9363459669582118,0.0,0.9013605442176871,0.0
+click,direct,frame_00105.png,green apple,red apple,0.0,1825,1825,0,3934,9107,0.4550076258261312,0.0,0.4550076258261312,0.0
+click,direct,frame_00105.png,red apple,green apple,0.0,7870,7870,0,9107,3934,0.7700669814428461,0.0,0.7700669814428461,0.0
+click,direct,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,653,653,0,580,1148,0.9224137931034483,0.0,0.9224137931034483,0.0
+click,direct,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,944,944,0,1148,580,0.8013937282229965,0.0,0.8013937282229965,0.0
+click,sam,frame_00105.png,green apple,red apple,0.0,1866,1825,0,3934,9107,0.46542958820538893,0.0,0.4560244026436197,0.0
+click,sam,frame_00105.png,red apple,green apple,0.0,9679,7870,0,9107,3934,0.9153398484682113,0.0,0.8145382672669376,0.0
+click,sam,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,653,653,0,580,1148,0.9224137931034483,0.0,0.9224137931034483,0.0
+click,sam,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,205,944,0,1148,580,0.17857142857142858,0.0,0.406794425087108,0.0
+click,mask_pull,frame_00105.png,green apple,red apple,0.0,3404,1825,0,3934,9107,0.8497712252160651,0.0,0.4639044229791561,0.0
+click,mask_pull,frame_00105.png,red apple,green apple,0.0,13510,7870,0,9107,3934,0.9109476227078072,0.0,0.8009223674096848,0.0
+click,mask_pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,2073,653,0,580,1148,0.9879310344827587,0.0,0.6810344827586207,0.0
+click,mask_pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,918,944,0,1148,580,0.7770034843205574,0.0,0.7935540069686411,0.0
+click,point_pull,frame_00105.png,green apple,red apple,0.0,3378,1825,0,3934,9107,0.8449415353329944,0.0,0.4639044229791561,0.0
+click,point_pull,frame_00105.png,red apple,green apple,0.0,13505,7870,0,9107,3934,0.9127045130119689,0.0,0.8007027561216646,0.0
+click,point_pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,2070,653,0,580,1148,0.9879310344827587,0.0,0.6896551724137931,0.0
+click,point_pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,917,944,0,1148,580,0.7761324041811847,0.0,0.7926829268292683,0.0
+click,mask_contrast,frame_00105.png,green apple,red apple,0.0,881,1825,0,3934,9107,0.22267412302999492,0.0,0.4509405185561769,0.0
+click,mask_contrast,frame_00105.png,red apple,green apple,0.0,4985,7870,0,9107,3934,0.5272867025365103,0.0,0.8112440979466344,0.0
+click,mask_contrast,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,310,653,0,580,1148,0.5293103448275862,0.0,0.9793103448275862,0.0
+click,mask_contrast,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,556,944,0,1148,580,0.47560975609756095,0.0,0.7813588850174216,0.0
+click,point_contrast,frame_00105.png,green apple,red apple,0.0,1094,1825,0,3934,9107,0.27656329435688864,0.0,0.45348246059989833,0.0
+click,point_contrast,frame_00105.png,red apple,green apple,0.0,4782,7870,0,9107,3934,0.5085099374107829,0.0,0.8087185681344021,0.0
+click,point_contrast,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,277,653,0,580,1148,0.47586206896551725,0.0,0.9103448275862069,0.0
+click,point_contrast,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,205,944,0,1148,580,0.17857142857142858,0.0,0.4764808362369338,0.0
+click,mask_dual_pull,frame_00105.png,green apple,red apple,0.0,3359,1825,0,3934,9107,0.8418912048805287,0.0,0.4639044229791561,0.0
+click,mask_dual_pull,frame_00105.png,red apple,green apple,0.0,8688,7870,0,9107,3934,0.9046887009992314,0.0,0.8324365872405841,0.0
+click,mask_dual_pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,1909,653,0,580,1148,0.9879310344827587,0.0,0.9275862068965517,0.0
+click,mask_dual_pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,958,944,0,1148,580,0.8127177700348432,0.0,0.8031358885017421,0.0
+click,point_dual_pull,frame_00105.png,green apple,red apple,0.0,3354,1825,0,3934,9107,0.8411286222674123,0.0,0.4639044229791561,0.0
+click,point_dual_pull,frame_00105.png,red apple,green apple,0.0,8698,7870,0,9107,3934,0.9051279235752717,0.0,0.8326561985286044,0.0
+click,point_dual_pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,1845,653,0,580,1148,0.9879310344827587,0.0,0.9379310344827586,0.0
+click,point_dual_pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,956,944,0,1148,580,0.8109756097560976,0.0,0.8031358885017421,0.0
+click,mask_dual,frame_00105.png,green apple,red apple,0.0,1671,1825,0,3934,9107,0.42170818505338076,0.0,0.45729537366548045,0.0
+click,mask_dual,frame_00105.png,red apple,green apple,0.0,5924,7870,0,9107,3934,0.6312726474140771,0.0,0.8228834962117053,0.0
+click,mask_dual,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,356,653,0,580,1148,0.6086206896551725,0.0,0.9775862068965517,0.0
+click,mask_dual,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,873,944,0,1148,580,0.7482578397212544,0.0,0.8005226480836237,0.0
+click,point_dual,frame_00105.png,green apple,red apple,0.0,1839,1825,0,3934,9107,0.46568378240976105,0.0,0.4621250635485511,0.0
+click,point_dual,frame_00105.png,red apple,green apple,0.0,5158,7870,0,9107,3934,0.5525420006588339,0.0,0.8217854397716042,0.0
+click,point_dual,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,331,653,0,580,1148,0.5655172413793104,0.0,0.7862068965517242,0.0
+click,point_dual,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,222,944,0,1148,580,0.19337979094076654,0.0,0.40331010452961674,0.0
+conditioned,direct,frame_00105.png,green apple,red apple,0.0,1866,1866,0,3934,9107,0.46542958820538893,0.0,0.46542958820538893,0.0
+conditioned,direct,frame_00105.png,red apple,green apple,0.0,9679,9679,0,9107,3934,0.9153398484682113,0.0,0.9153398484682113,0.0
+conditioned,direct,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,653,653,0,580,1148,0.9224137931034483,0.0,0.9224137931034483,0.0
+conditioned,direct,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,205,205,0,1148,580,0.17857142857142858,0.0,0.17857142857142858,0.0
+conditioned,shrink,frame_00105.png,green apple,red apple,0.0,1671,1866,0,3934,9107,0.4194204372140315,0.0,0.4633960345704118,0.0
+conditioned,shrink,frame_00105.png,red apple,green apple,0.0,7379,9679,0,9107,3934,0.8032282859338971,0.0,0.9749643131656968,0.0
+conditioned,shrink,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,465,653,0,580,1148,0.7931034482758621,0.0,0.9896551724137931,0.0
+conditioned,shrink,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,226,205,0,1148,580,0.19686411149825783,0.0,0.17857142857142858,0.0
+conditioned,random,frame_00105.png,green apple,red apple,0.0,1731,1866,0,3934,9107,0.43289273004575496,0.0,0.46314184036603967,0.0
+conditioned,random,frame_00105.png,red apple,green apple,0.0,7948,9679,0,9107,3934,0.8583507192269683,0.0,0.9671681124409794,0.0
+conditioned,random,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,487,653,0,580,1148,0.8293103448275863,0.0,0.9896551724137931,0.0
+conditioned,random,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,226,205,0,1148,580,0.19599303135888502,0.0,0.17857142857142858,0.0
+conditioned,pull,frame_00105.png,green apple,red apple,0.0,1914,1866,0,3934,9107,0.47686832740213525,0.0,0.4659379766141332,0.0
+conditioned,pull,frame_00105.png,red apple,green apple,0.0,8460,9679,0,9107,3934,0.8949159986823323,0.0,0.9571757988360602,0.0
+conditioned,pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,555,653,0,580,1148,0.9172413793103448,0.0,0.9551724137931035,0.0
+conditioned,pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,229,205,0,1148,580,0.1994773519163763,0.0,0.17857142857142858,0.0
+conditioned,contrast,frame_00105.png,green apple,red apple,0.0,1871,1866,0,3934,9107,0.46619217081850534,0.0,0.46542958820538893,0.0
+conditioned,contrast,frame_00105.png,red apple,green apple,0.0,8430,9679,0,9107,3934,0.8921708575820797,0.0,0.961348413308444,0.0033045246568378242
+conditioned,contrast,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,535,653,0,580,1148,0.9051724137931034,0.0,0.9793103448275862,0.02003484320557491
+conditioned,contrast,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,222,205,0,1148,580,0.19337979094076654,0.0,0.17857142857142858,0.0
+conditioned,dual_pull,frame_00105.png,green apple,red apple,0.0,1991,1866,0,3934,9107,0.49669547534316216,0.0,0.46695475343162174,0.0
+conditioned,dual_pull,frame_00105.png,red apple,green apple,0.0,8519,9679,0,9107,3934,0.8994180300867465,0.0,0.9528933787196662,0.0
+conditioned,dual_pull,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,556,653,0,580,1148,0.9189655172413793,0.0,0.9620689655172414,0.0
+conditioned,dual_pull,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,229,205,0,1148,580,0.1994773519163763,0.0,0.17857142857142858,0.0
+conditioned,dual,frame_00105.png,green apple,red apple,0.0,1888,1866,0,3934,9107,0.4702592780884596,0.0,0.46568378240976105,0.0
+conditioned,dual,frame_00105.png,red apple,green apple,0.0,8436,9679,0,9107,3934,0.8908531898539584,0.0,0.9666190842209289,0.013726487036095577
+conditioned,dual,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,536,653,0,580,1148,0.906896551724138,0.0,0.9103448275862069,0.0
+conditioned,dual,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.0,222,205,0,1148,580,0.19337979094076654,0.0,0.17857142857142858,0.0
+conditioned,prior,frame_00105.png,green apple,red apple,0.0,4282,1866,0,3934,9107,0.8807829181494662,0.0,0.4740721911540417,0.0
+conditioned,prior,frame_00105.png,red apple,green apple,0.0,8827,9679,0,9107,3934,0.9167673218403426,0.0,0.9432304820467772,0.013980681240467717
+conditioned,prior,frame_00105.png,rubber duck with hat,rubber duck with buoy,0.0,2416,653,0,580,1148,0.9620689655172414,0.0,0.8396551724137931,0.0
+conditioned,prior,frame_00105.png,rubber duck with buoy,rubber duck with hat,0.12931034482758622,3187,205,0,1148,580,0.6236933797909407,0.08793103448275862,0.17770034843205576,0.0
+click,direct,frame_00152.png,green apple,red apple,0.0,1065,1065,0,1736,779,0.6117511520737328,0.0,0.6117511520737328,0.0
+click,direct,frame_00152.png,red apple,green apple,0.0,499,499,0,779,1736,0.6328626444159179,0.0,0.6328626444159179,0.0
+click,sam,frame_00152.png,green apple,red apple,0.0,1064,1065,0,1736,779,0.6111751152073732,0.0,0.6117511520737328,0.0
+click,sam,frame_00152.png,red apple,green apple,0.0,626,499,0,779,1736,0.7637997432605905,0.0,0.6238767650834403,0.0
+click,mask_pull,frame_00152.png,green apple,red apple,0.0,1386,1065,0,1736,779,0.7943548387096774,0.0,0.6129032258064516,0.0
+click,mask_pull,frame_00152.png,red apple,green apple,0.0,1352,499,0,779,1736,0.8960205391527599,0.0,0.582798459563543,0.0
+click,point_pull,frame_00152.png,green apple,red apple,0.0,1388,1065,0,1736,779,0.7966589861751152,0.0,0.6129032258064516,0.0
+click,point_pull,frame_00152.png,red apple,green apple,0.0,1289,499,0,779,1736,0.8960205391527599,0.0,0.5866495507060334,0.0
+click,mask_contrast,frame_00152.png,green apple,red apple,0.0,737,1065,0,1736,779,0.4245391705069124,0.0,0.6094470046082949,0.0
+click,mask_contrast,frame_00152.png,red apple,green apple,0.0,488,499,0,779,1736,0.613607188703466,0.0,0.6264441591784339,0.0
+click,point_contrast,frame_00152.png,green apple,red apple,0.0,738,1065,0,1736,779,0.4251152073732719,0.0,0.6082949308755761,0.0
+click,point_contrast,frame_00152.png,red apple,green apple,0.0,468,499,0,779,1736,0.5879332477535302,0.0,0.6264441591784339,0.0
+click,mask_dual_pull,frame_00152.png,green apple,red apple,0.0,1372,1065,0,1736,779,0.788594470046083,0.0,0.613479262672811,0.0
+click,mask_dual_pull,frame_00152.png,red apple,green apple,0.0,716,499,0,779,1736,0.8716302952503209,0.0,0.6290115532734275,0.0
+click,point_dual_pull,frame_00152.png,green apple,red apple,0.0,1371,1065,0,1736,779,0.7880184331797235,0.0,0.613479262672811,0.0
+click,point_dual_pull,frame_00152.png,red apple,green apple,0.0,715,499,0,779,1736,0.8703465982028241,0.0,0.6290115532734275,0.0
+click,mask_dual,frame_00152.png,green apple,red apple,0.0,1002,1065,0,1736,779,0.5766129032258065,0.0,0.6129032258064516,0.0
+click,mask_dual,frame_00152.png,red apple,green apple,0.0,457,499,0,779,1736,0.582798459563543,0.0,0.6302952503209243,0.0
+click,point_dual,frame_00152.png,green apple,red apple,0.0,912,1065,0,1736,779,0.5247695852534562,0.0,0.6117511520737328,0.0
+click,point_dual,frame_00152.png,red apple,green apple,0.0,410,499,0,779,1736,0.5224646983311938,0.0,0.6302952503209243,0.0
+conditioned,direct,frame_00152.png,green apple,red apple,0.0,1064,1064,0,1736,779,0.6111751152073732,0.0,0.6111751152073732,0.0
+conditioned,direct,frame_00152.png,red apple,green apple,0.0,626,626,0,779,1736,0.7637997432605905,0.0,0.7637997432605905,0.0
+conditioned,shrink,frame_00152.png,green apple,red apple,0.0,1039,1064,0,1736,779,0.5967741935483871,0.0,0.6105990783410138,0.0
+conditioned,shrink,frame_00152.png,red apple,green apple,0.0,484,626,0,779,1736,0.5943517329910141,0.0,0.7612323491655969,0.0
+conditioned,random,frame_00152.png,green apple,red apple,0.0,1053,1064,0,1736,779,0.6042626728110599,0.0,0.6105990783410138,0.0
+conditioned,random,frame_00152.png,red apple,green apple,0.0,557,626,0,779,1736,0.6842105263157895,0.0,0.7625160462130937,0.0
+conditioned,pull,frame_00152.png,green apple,red apple,0.0,1084,1064,0,1736,779,0.6215437788018433,0.0,0.6105990783410138,0.0
+conditioned,pull,frame_00152.png,red apple,green apple,0.0,621,626,0,779,1736,0.7612323491655969,0.0,0.7676508344030809,0.0
+conditioned,contrast,frame_00152.png,green apple,red apple,0.0,1068,1064,0,1736,779,0.6129032258064516,0.0,0.6111751152073732,0.0
+conditioned,contrast,frame_00152.png,red apple,green apple,0.0,619,626,0,779,1736,0.7612323491655969,0.0,0.7676508344030809,0.0
+conditioned,dual_pull,frame_00152.png,green apple,red apple,0.0,1089,1064,0,1736,779,0.625,0.0,0.6105990783410138,0.0
+conditioned,dual_pull,frame_00152.png,red apple,green apple,0.0,631,626,0,779,1736,0.7715019255455713,0.0,0.766367137355584,0.0
+conditioned,dual,frame_00152.png,green apple,red apple,0.0,1075,1064,0,1736,779,0.6169354838709677,0.0,0.6111751152073732,0.0
+conditioned,dual,frame_00152.png,red apple,green apple,0.0,625,626,0,779,1736,0.7650834403080873,0.0,0.766367137355584,0.0
+conditioned,prior,frame_00152.png,green apple,red apple,0.0038510911424903724,1391,1064,0,1736,779,0.7995391705069125,0.0,0.6123271889400922,0.0
+conditioned,prior,frame_00152.png,red apple,green apple,0.0,923,626,0,779,1736,0.9075738125802311,0.0,0.7843388960205392,0.0
+click,direct,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,983,983,0,1098,1116,0.8825136612021858,0.0,0.8825136612021858,0.0
+click,direct,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1318,1318,0,1116,1098,0.9121863799283154,0.0,0.9121863799283154,0.0
+click,sam,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,372,983,0,1098,1116,0.33697632058287796,0.0,0.5400728597449909,0.0
+click,sam,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1318,1318,0,1116,1098,0.9121863799283154,0.0,0.9121863799283154,0.0
+click,mask_pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,1052,983,0,1098,1116,0.918943533697632,0.0,0.8779599271402551,0.0
+click,mask_pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,3485,1318,0,1116,1098,0.9605734767025089,0.0,0.6971326164874552,0.0
+click,point_pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,1050,983,0,1098,1116,0.9171220400728597,0.0,0.8779599271402551,0.0
+click,point_pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,3477,1318,0,1116,1098,0.9605734767025089,0.0,0.6998207885304659,0.0
+click,mask_contrast,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,725,983,0,1098,1116,0.6402550091074681,0.0,0.8260473588342441,0.0
+click,mask_contrast,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,396,1318,0,1116,1098,0.3548387096774194,0.0,0.9650537634408602,0.0
+click,point_contrast,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,351,983,0,1098,1116,0.319672131147541,0.0,0.6265938069216758,0.0
+click,point_contrast,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,390,1318,0,1116,1098,0.34946236559139787,0.0,0.8781362007168458,0.0
+click,mask_dual_pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,1041,983,0,1098,1116,0.918943533697632,0.0,0.8806921675774135,0.0
+click,mask_dual_pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,3323,1318,0,1116,1098,0.9525089605734767,0.0,0.8602150537634409,0.0
+click,point_dual_pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,1039,983,0,1098,1116,0.9180327868852459,0.0,0.8825136612021858,0.0
+click,point_dual_pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,3238,1318,0,1116,1098,0.9507168458781362,0.0,0.8763440860215054,0.0
+click,mask_dual,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,889,983,0,1098,1116,0.7841530054644809,0.0,0.8561020036429873,0.0
+click,mask_dual,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,564,1318,0,1116,1098,0.5053763440860215,0.0,0.967741935483871,0.0
+click,point_dual,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,374,983,0,1098,1116,0.3406193078324226,0.0,0.5391621129326047,0.0
+click,point_dual,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,563,1318,0,1116,1098,0.503584229390681,0.0,0.764336917562724,0.0
+conditioned,direct,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,372,372,0,1098,1116,0.33697632058287796,0.0,0.33697632058287796,0.0
+conditioned,direct,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1318,1318,0,1116,1098,0.9121863799283154,0.0,0.9121863799283154,0.0
+conditioned,shrink,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,356,372,0,1098,1116,0.3242258652094718,0.0,0.33879781420765026,0.0
+conditioned,shrink,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,820,1318,0,1116,1098,0.7338709677419355,0.0,0.967741935483871,0.0
+conditioned,random,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,358,372,0,1098,1116,0.32604735883424407,0.0,0.33879781420765026,0.0
+conditioned,random,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,874,1318,0,1116,1098,0.782258064516129,0.0,0.9802867383512545,0.0
+conditioned,pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,367,372,0,1098,1116,0.3342440801457195,0.0,0.33879781420765026,0.0
+conditioned,pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1120,1318,0,1116,1098,0.9139784946236559,0.0,0.942652329749104,0.0
+conditioned,contrast,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,368,372,0,1098,1116,0.33515482695810567,0.0,0.33879781420765026,0.0
+conditioned,contrast,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,991,1318,0,1116,1098,0.8862007168458781,0.0,0.967741935483871,0.039162112932604735
+conditioned,dual_pull,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,365,372,0,1098,1116,0.3324225865209472,0.0,0.33879781420765026,0.0
+conditioned,dual_pull,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1094,1318,0,1116,1098,0.9121863799283154,0.0,0.9471326164874552,0.0
+conditioned,dual,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.0,372,372,0,1098,1116,0.33697632058287796,0.0,0.33697632058287796,0.0
+conditioned,dual,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1000,1318,0,1116,1098,0.8933691756272402,0.0,0.9668458781362007,0.020036429872495445
+conditioned,prior,frame_00195.png,rubber duck with buoy,rubber duck with hat,0.2222222222222222,1258,372,0,1098,1116,0.7231329690346083,0.056451612903225805,0.33060109289617484,0.0
+conditioned,prior,frame_00195.png,rubber duck with hat,rubber duck with buoy,0.0,1145,1318,0,1116,1098,0.9399641577060932,0.0,0.9605734767025089,0.04918032786885246

@@ -1,0 +1,47 @@
+test_ap_ties (test_consensus.StageTwo.test_ap_ties) ... ok
+test_disjoint_fallback (test_consensus.StageTwo.test_disjoint_fallback) ... ok
+test_fixed_area (test_consensus.StageTwo.test_fixed_area) ... ok
+test_leave_one_out (test_consensus.StageTwo.test_leave_one_out) ... ok
+test_new_split (test_consensus.StageTwo.test_new_split) ... ok
+test_protection (test_consensus.StageTwo.test_protection) ... ok
+test_subset_batched (test_consensus.StageTwo.test_subset_batched) ... ok
+test_top_ties (test_consensus.StageTwo.test_top_ties) ... ok
+test_empty_and_floor (test_distractors.Distractors.test_empty_and_floor) ... ok
+test_exact_queries (test_distractors.Distractors.test_exact_queries) ... ok
+test_exclusive_and_area (test_distractors.Distractors.test_exclusive_and_area) ... ok
+test_full_and_invalid (test_distractors.Distractors.test_full_and_invalid) ... ok
+test_tie_expected_fraction (test_distractors.Distractors.test_tie_expected_fraction) ... ok
+test_round_trip (test_export_editor.ExportEditor.test_round_trip) ... ok
+test_threshold (test_export_editor.ExportEditor.test_threshold) ... ok
+test_rotated_camera_and_half_pixels (test_gradient.CameraConvention.test_rotated_camera_and_half_pixels) ... ok
+test_contrast_updates_identity_only (test_gradient.GaussianGradient.test_contrast_updates_identity_only) ... ok
+test_lift_is_adjoint_and_matches_finite_difference (test_gradient.GaussianGradient.test_lift_is_adjoint_and_matches_finite_difference) ... ok
+test_common_scale_and_degenerate (test_import_views.ImportViews.test_common_scale_and_degenerate) ... ok
+test_foreign_scene_and_bad_name (test_import_views.ImportViews.test_foreign_scene_and_bad_name) ... ok
+test_import_fit_resume_and_changed_inputs (test_import_views.ImportViews.test_import_fit_resume_and_changed_inputs) ... {"scale": 0.25, "median_baseline": 0.10000000149011612, "views": 6, "points": 60, "predicted": true, "seed": 0, "drop_quantile": 0.2, "offload": false, "peak_allocated_gib": 0.25, "height": 378, "width": 504, "elapsed_s": 0.11722294986248016}
+Scene data/stage3/desk, geometry outputs/stage3/desk/vggt6.npz, training views 6, held-out views 0
+Reusing data/stage3/desk
+Reusing outputs/stage3/desk
+Reusing outputs/stage3/desk/fit
+Reusing outputs/stage3/desk/regions
+Scene data/stage3/desk, geometry outputs/stage3/desk/vggt6.npz, training views 6, held-out views 0
+Reusing data/stage3/desk
+Reusing outputs/stage3/desk
+ok
+test_preprocessing (test_import_views.ImportViews.test_preprocessing) ... ok
+test_fixed_number_and_tie (test_instance.InstanceTests.test_fixed_number_and_tie) ... ok
+test_lower_confidence_moves_further (test_instance.InstanceTests.test_lower_confidence_moves_further) ... ok
+test_missing_and_unseen (test_instance.InstanceTests.test_missing_and_unseen) ... ok
+test_parts_before_whole (test_instance.InstanceTests.test_parts_before_whole) ... ok
+test_separation_and_direct_supervision (test_instance.InstanceTests.test_separation_and_direct_supervision) ... ok
+test_duplicates (test_pipeline.Invariants.test_duplicates) ... ok
+test_pixel_centers (test_pipeline.Invariants.test_pixel_centers) ... ok
+test_scale (test_pipeline.Invariants.test_scale) ... ok
+test_split (test_pipeline.Invariants.test_split) ... ok
+test_union_and_flat_peak (test_pipeline.Invariants.test_union_and_flat_peak) ... ok
+test_visibility_and_no_support (test_pipeline.Invariants.test_visibility_and_no_support) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.394s
+
+OK

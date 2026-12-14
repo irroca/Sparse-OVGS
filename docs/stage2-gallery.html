@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二阶段 · 三维共视证据与候选重排</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142e30;font-family:system-ui,"PingFang SC",sans-serif;line-height:1.55}main{width:min(1090px,93%);margin:30px auto 60px}header,.line,.bar,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{font-size:13px;padding-top:12px;border-top:3px solid #174448;letter-spacing:.06em}h1{font-size:clamp(24px,3vw,34px);margin:22px 0 2px;letter-spacing:-.04em}a{color:#086361}p{margin:4px 0 15px;color:#425e5b}label,.caption,small,footer{font-size:13px;color:#425e5b}label{font-weight:550}button,select{font:inherit;color:inherit;border:1px solid #bac9c5;border-radius:6px;padding:9px 12px;background:#fff;max-width:100%;cursor:pointer}select{display:block;width:100%;margin-top:4px;font-size:15px;color:#172c2e}button{font-size:13px}button[aria-pressed=true]{background:#153f41;color:white;border-color:#153f41}.bar{justify-content:flex-start;margin:18px 0 12px}.fields,.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields{grid-template-columns:2fr 1fr;margin:16px 0 8px}figure{margin:0;min-width:0}.shot{position:relative;margin-top:10px;border-radius:6px;overflow:hidden;background:#e6eae4}.shot img,details img{display:block;width:100%}.shot img+img{position:absolute;inset:0}.off .pred{display:none}figcaption{font-size:14px;margin:4px 0 8px;font-variant-numeric:tabular-nums}strong{font-size:22px;color:#005958}#delta{font-size:17px;font-weight:600}.line{margin-top:15px}.line label{display:flex;gap:6px;align-items:center}input{accent-color:#005958;width:16px;height:16px}details,footer{margin-top:19px;border-top:1px solid #c6d1ca;padding:13px 0}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}details img{border-radius:5px}footer a{margin-right:12px}.legend{font-size:13px}i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}.target{border:2px solid #cfa100}.fill{background:#00a9c3}
+@media(max-width:640px){main{margin-top:16px}.fields,.grid{grid-template-columns:minmax(0,1fr);gap:9px}select,button{min-height:44px}select{font-size:16px}strong{font-size:19px}.bar{gap:6px}header{letter-spacing:0}}
+</style></head><body><main>
+<header><b>稀疏视角 3DGS　 /　实验 02</b><a href="../index.html">返回第一阶段</a></header>
+<h1>其他视角能纠正选错的掩码吗？</h1>
+<p>在同一套高斯上对比每个查询的留出图。页面包含全部 208 个图词对，展示原训练切分、种子 0 的结果。</p>
+<div id="shortcuts" class="bar" aria-label="代表案例"></div>
+<div class="fields"><label>查询与留出帧<select id="sample"></select></label><label>分割阈值，均未平滑<select id="cut"><option value="raw">固定 0.5</option><option value="relative">相对峰值</option></select></label></div>
+<div class="line"><span class="legend"><i class="target"></i>人工标注轮廓　<i class="fill"></i>预测区域</span><label><input id="show" type="checkbox" checked>显示预测</label></div>
+<section class="grid" id="compare"></section><div class="line"><span id="delta" aria-live="polite"></span><small id="pair"></small></div>
+<details id="why"><summary>为什么一张训练图能改变结果？</summary>
+<p>厨房的第 86 张训练图中，左侧是 CLIP 首选，右侧是与其他视角更一致的第二候选。两者的文本余弦分数为 0.291 与 0.285，共视软 IoU 为 0.146 与 0.496。</p>
+<div class="grid"><figure><img src="views/desk_1.jpg" alt="黄色台面，首选区域"><figcaption>CLIP 第一名</figcaption></figure><figure><img src="views/desk_2.jpg" alt="黄色台面，重排后的候选"><figcaption>几何重排选中第二名</figcaption></figure></div>
+<p>只修改这一帧并固定原视角权重，第 53 帧的 yellow desk IoU 从 70.84% 降到 5.88%。如果三处都重排后只撤回这一处，IoU 恢复到 70.95%。上方的联合方法还会改变视角权重，因此数值略有不同。</p>
+<p>在另一个场景 ramen 中，第 86 张训练图对 spoon 的候选替换却有帮助。只修改这张图，第 128 帧的 IoU 从 0.08% 提高到 27.71%。</p>
+<div class="grid"><figure><img src="views/spoon_1.jpg" alt="勺子查询首选"><figcaption>CLIP 第一名</figcaption></figure><figure><img src="views/spoon_2.jpg" alt="勺子重排后的候选"><figcaption>几何重排选中第二名</figcaption></figure></div>
+</details>
+<details><summary>查看同一组高斯在七个视角中的改色效果</summary>
+<p>查询 spoon，先在高斯上按 0.5 阈值选点，然后把选中点的颜色改为青色。每幅图左半为原始重建，右半为改色结果。这里使用渲染图，能直接检查重建模糊与误染。</p>
+<label>ramen 留出帧<select id="edit-view"><option>128</option><option>81</option><option>65</option><option>60</option><option>24</option><option>6</option><option>119</option></select></label>
+<p>CLIP 首选加权 · 1,628 个高斯</p><img id="edit-c" src="edits/confidence/frame_00128.png" alt="CLIP 首选加权改色前后">
+<p>几何重排与加权 · 3,018 个高斯</p><img id="edit-j" src="edits/joint/frame_00128.png" alt="联合方案改色前后"></details>
+<footer><p>底图为真实留出帧。预测由训练图区域投票到三维高斯后渲染，IoU 在二维掩码上计算。相对阈值取 0.15 与当前热图峰值一半中的较大值。两侧方法共用同一条规则。</p>
+<a href="macro.csv">三种训练顺序</a><a href="transfer.csv">换视角复验</a><a href="switches.csv">逐次替换</a><a href="changes.csv">所有差值</a></footer>
+</main><script>
+const rows=__DATA__,presets=__PRESETS__,byId=x=>document.getElementById(x);
+const labels={confidence:'CLIP 首选加权',joint:'几何重排与加权',soft3:'前三候选软融合',soft_geo:'前三候选几何软融合'};
+const names=['勺子','黄色台面','玩具熊','筷子','戴帽小鸭','餐巾纸'];
+const sample=byId('sample'),cut=byId('cut');
+rows.forEach((r,i)=>sample.add(new Option(r.query+' · '+r.scene+' / '+r.no,i)));
+presets.forEach((i,k)=>{const b=document.createElement('button');b.textContent=names[k];b.onclick=()=>{sample.value=i;draw()};byId('shortcuts').appendChild(b)});
+const sides=['left','right'];
+for(const id of sides){
+ const fig=document.createElement('figure');
+ fig.innerHTML='<label>'+(id==='left'?'对照组':'实验组')+'<select id="'+id+'"></select></label><div class="shot"><img class="bg"><img class="pred" alt=""><img class="gt" alt=""></div><figcaption><strong></strong><small></small></figcaption>';
+ byId('compare').appendChild(fig);
+ const s=byId(id);for (const [key,label] of Object.entries(labels))s.add(new Option(label,key));s.value=id==='left'?'confidence':'joint';s.onchange=draw;
+}
+function draw(){
+ const r=rows[Number(sample.value)],result=[];
+ for(const id of sides){
+  const sel=byId(id),fig=sel.closest('figure'),[img,score,threshold]=r[sel.value+'_'+cut.value];
+  const bg=fig.querySelector('.bg');bg.src=r.photo; bg.alt=r.query+'，'+r.scene+' 第 '+r.no+' 帧，'+labels[sel.value]+' 的预测与标注';
+  fig.querySelector('.pred').src=img;fig.querySelector('.gt').src=r.gt;
+  fig.querySelector('strong').textContent=score.toFixed(2)+'% IoU';fig.querySelector('small').textContent='阈值 '+threshold.toFixed(3);result.push(score)
+ }
+ const d=result[1]-result[0];byId('delta').textContent='实验组'+(d===0?'与对照组相同':(d>0?'提高 ':'降低 ')+Math.abs(d).toFixed(2)+' 个百分点');
+ byId('pair').textContent=r.scene+'　 /　'+r.query+'　 /　帧 '+r.no;
+ [...byId('shortcuts').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(presets[k]===Number(sample.value))));
+}
+byId('edit-view').onchange=()=>{const file='frame_'+byId('edit-view').value.padStart(5,'0')+'.png';byId('edit-c').src='edits/confidence/'+file;byId('edit-j').src='edits/joint/'+file};
+sample.value=presets[0];sample.onchange=cut.onchange=draw;byId('show').onchange=()=>byId('compare').classList.toggle('off',!byId('show').checked);draw();
+</script></body></html>

@@ -1,0 +1,251 @@
+{
+  "ycbv_48": {
+    "1": {
+      "master chef can": [
+        1,
+        300,
+        223
+      ],
+      "tuna fish can": [
+        1,
+        255,
+        275
+      ],
+      "mug": [
+        1,
+        316,
+        102
+      ],
+      "large clamp": [
+        1,
+        347,
+        210
+      ],
+      "extra large clamp": [
+        1,
+        159,
+        291
+      ]
+    },
+    "2": {
+      "master chef can": [
+        2,
+        303,
+        218
+      ],
+      "tuna fish can": [
+        2,
+        306,
+        270
+      ],
+      "mug": [
+        2,
+        309,
+        115
+      ],
+      "large clamp": [
+        2,
+        363,
+        215
+      ],
+      "extra large clamp": [
+        2,
+        185,
+        304
+      ]
+    },
+    "3": {
+      "master chef can": [
+        3,
+        312,
+        259
+      ],
+      "tuna fish can": [
+        3,
+        293,
+        297
+      ],
+      "mug": [
+        3,
+        331,
+        151
+      ],
+      "large clamp": [
+        3,
+        360,
+        249
+      ],
+      "extra large clamp": [
+        3,
+        162,
+        311
+      ]
+    },
+    "4": {
+      "master chef can": [
+        4,
+        307,
+        212
+      ],
+      "tuna fish can": [
+        4,
+        292,
+        261
+      ],
+      "mug": [
+        4,
+        313,
+        117
+      ],
+      "large clamp": [
+        4,
+        355,
+        157
+      ],
+      "extra large clamp": [
+        4,
+        192,
+        293
+      ]
+    },
+    "5": {
+      "master chef can": [
+        5,
+        279,
+        211
+      ],
+      "tuna fish can": [
+        5,
+        258,
+        259
+      ],
+      "mug": [
+        5,
+        291,
+        102
+      ],
+      "large clamp": [
+        5,
+        324,
+        200
+      ],
+      "extra large clamp": [
+        5,
+        159,
+        277
+      ]
+    }
+  },
+  "ycbv_49": {
+    "1": {
+      "sugar box": [
+        1,
+        176,
+        163
+      ],
+      "tuna fish can": [
+        1,
+        394,
+        237
+      ],
+      "potted meat can": [
+        1,
+        253,
+        113
+      ],
+      "bowl": [
+        1,
+        146,
+        239
+      ]
+    },
+    "2": {
+      "sugar box": [
+        2,
+        159,
+        221
+      ],
+      "tuna fish can": [
+        2,
+        422,
+        233
+      ],
+      "potted meat can": [
+        2,
+        210,
+        154
+      ],
+      "bowl": [
+        2,
+        248,
+        273
+      ]
+    },
+    "3": {
+      "sugar box": [
+        3,
+        110,
+        206
+      ],
+      "tuna fish can": [
+        3,
+        407,
+        251
+      ],
+      "potted meat can": [
+        3,
+        203,
+        136
+      ],
+      "bowl": [
+        3,
+        179,
+        269
+      ]
+    },
+    "4": {
+      "sugar box": [
+        4,
+        213,
+        214
+      ],
+      "tuna fish can": [
+        4,
+        412,
+        193
+      ],
+      "potted meat can": [
+        4,
+        211,
+        132
+      ],
+      "bowl": [
+        4,
+        287,
+        261
+      ]
+    },
+    "5": {
+      "sugar box": [
+        5,
+        121,
+        205
+      ],
+      "tuna fish can": [
+        5,
+        398,
+        257
+      ],
+      "potted meat can": [
+        5,
+        239,
+        134
+      ],
+      "bowl": [
+        5,
+        154,
+        275
+      ]
+    }
+  }
+}

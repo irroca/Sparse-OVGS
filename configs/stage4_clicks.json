@@ -1,0 +1,330 @@
+{
+  "ycbv_50": {
+    "0": {
+      "cracker box": [
+        0,
+        272,
+        102
+      ],
+      "tomato soup can": [
+        0,
+        366,
+        162
+      ],
+      "mustard bottle": [
+        0,
+        338,
+        147
+      ],
+      "banana": [
+        0,
+        216,
+        290
+      ],
+      "power drill": [
+        0,
+        167,
+        198
+      ]
+    },
+    "1": {
+      "cracker box": [
+        1,
+        207,
+        106
+      ],
+      "tomato soup can": [
+        1,
+        300,
+        159
+      ],
+      "mustard bottle": [
+        1,
+        375,
+        129
+      ],
+      "banana": [
+        1,
+        325,
+        295
+      ],
+      "power drill": [
+        1,
+        137,
+        243
+      ]
+    },
+    "2": {
+      "cracker box": [
+        2,
+        296,
+        156
+      ],
+      "tomato soup can": [
+        2,
+        362,
+        136
+      ],
+      "mustard bottle": [
+        2,
+        414,
+        159
+      ],
+      "banana": [
+        2,
+        319,
+        324
+      ],
+      "power drill": [
+        2,
+        191,
+        236
+      ]
+    },
+    "3": {
+      "cracker box": [
+        3,
+        246,
+        132
+      ],
+      "tomato soup can": [
+        3,
+        320,
+        115
+      ],
+      "mustard bottle": [
+        3,
+        382,
+        128
+      ],
+      "banana": [
+        3,
+        295,
+        276
+      ],
+      "power drill": [
+        3,
+        138,
+        283
+      ]
+    },
+    "4": {
+      "cracker box": [
+        4,
+        346,
+        134
+      ],
+      "tomato soup can": [
+        4,
+        397,
+        154
+      ],
+      "mustard bottle": [
+        4,
+        428,
+        248
+      ],
+      "banana": [
+        4,
+        337,
+        311
+      ],
+      "power drill": [
+        4,
+        237,
+        212
+      ]
+    },
+    "5": {
+      "cracker box": [
+        5,
+        245,
+        153
+      ],
+      "tomato soup can": [
+        5,
+        321,
+        162
+      ],
+      "mustard bottle": [
+        5,
+        383,
+        143
+      ],
+      "banana": [
+        5,
+        286,
+        310
+      ],
+      "power drill": [
+        5,
+        99,
+        313
+      ]
+    }
+  },
+  "ycbv_51": {
+    "0": {
+      "master chef can": [
+        0,
+        281,
+        160
+      ],
+      "sugar box": [
+        0,
+        208,
+        307
+      ],
+      "tomato soup can": [
+        0,
+        347,
+        242
+      ],
+      "bleach cleanser": [
+        0,
+        207,
+        137
+      ],
+      "scissors": [
+        0,
+        117,
+        281
+      ]
+    },
+    "1": {
+      "master chef can": [
+        1,
+        345,
+        186
+      ],
+      "sugar box": [
+        1,
+        139,
+        277
+      ],
+      "tomato soup can": [
+        1,
+        348,
+        293
+      ],
+      "bleach cleanser": [
+        1,
+        311,
+        96
+      ],
+      "scissors": [
+        1,
+        112,
+        228
+      ]
+    },
+    "2": {
+      "master chef can": [
+        2,
+        333,
+        205
+      ],
+      "sugar box": [
+        2,
+        184,
+        305
+      ],
+      "tomato soup can": [
+        2,
+        371,
+        301
+      ],
+      "bleach cleanser": [
+        2,
+        288,
+        139
+      ],
+      "scissors": [
+        2,
+        139,
+        257
+      ]
+    },
+    "3": {
+      "master chef can": [
+        3,
+        349,
+        179
+      ],
+      "sugar box": [
+        3,
+        122,
+        301
+      ],
+      "tomato soup can": [
+        3,
+        395,
+        322
+      ],
+      "bleach cleanser": [
+        3,
+        311,
+        75
+      ],
+      "scissors": [
+        3,
+        87,
+        232
+      ]
+    },
+    "4": {
+      "master chef can": [
+        4,
+        350,
+        204
+      ],
+      "sugar box": [
+        4,
+        183,
+        286
+      ],
+      "tomato soup can": [
+        4,
+        390,
+        308
+      ],
+      "bleach cleanser": [
+        4,
+        326,
+        110
+      ],
+      "scissors": [
+        4,
+        138,
+        244
+      ]
+    },
+    "5": {
+      "master chef can": [
+        5,
+        309,
+        175
+      ],
+      "sugar box": [
+        5,
+        197,
+        285
+      ],
+      "tomato soup can": [
+        5,
+        368,
+        261
+      ],
+      "bleach cleanser": [
+        5,
+        255,
+        110
+      ],
+      "scissors": [
+        5,
+        133,
+        244
+      ]
+    }
+  }
+}

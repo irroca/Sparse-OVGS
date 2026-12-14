@@ -1,0 +1,25 @@
+1440 {
+  scrollWidth: 1440,
+  broken: 0,
+  equations: 85,
+  sections: 12,
+  tables: 13,
+  images: 6
+}
+390 {
+  scrollWidth: 390,
+  broken: 0,
+  equations: 85,
+  sections: 12,
+  tables: 13,
+  images: 6
+}
+320 {
+  scrollWidth: 320,
+  broken: 0,
+  equations: 85,
+  sections: 12,
+  tables: 13,
+  images: 6
+}
+Checked 90 links and printed A4

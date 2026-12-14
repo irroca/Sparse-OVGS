@@ -1,0 +1,10 @@
+Stage 3 paired values 1824 max error 0.0 replay flips 0
+Rows including budget variants 70560
+valid spatial passes True supported passes True preferred under rule supported
+test spatial passes True supported passes True preferred under rule supported
+dev 50.4429 52.6586 54.2992 55.3902 {'split': 'dev', 'object_wins': 9, 'objects': 9, 'prompt_wins': 49, 'draws': 2, 'prompts': 54, 'prompt_median_pp': 1.468142599781769, 'mean_gain_pp': 2.731624390093416, 'sd_pp': 0.09137100858048662, 's0_pp': 2.8357639579552063, 's1_pp': 2.6648960246081876, 's2_pp': 2.694213187716854}
+valid 49.6047 50.8347 51.2510 52.1042 {'split': 'valid', 'object_wins': 10, 'objects': 10, 'prompt_wins': 52, 'draws': 3, 'prompts': 60, 'prompt_median_pp': 1.1491486276921288, 'mean_gain_pp': 1.2695642394306021, 'sd_pp': 0.12214623706786534, 's0_pp': 1.4097904655662075, 's1_pp': 1.1863302514810048, 's2_pp': 1.212572001244594}
+test 47.6650 49.6557 51.8462 53.3410 {'split': 'test', 'object_wins': 6, 'objects': 6, 'prompt_wins': 34, 'draws': 1, 'prompts': 36, 'prompt_median_pp': 3.4203757210933903, 'mean_gain_pp': 3.685328647767063, 'sd_pp': 0.2134661824035411, 's0_pp': 3.734649529361178, 's1_pp': 3.4515189803182524, 's2_pp': 3.8698174336217583}
+lerf6 54.1724 56.8677 58.1906 58.4454 {'split': 'lerf6', 'object_wins': 4, 'objects': 6, 'prompt_wins': 4, 'draws': 1, 'prompts': 6, 'prompt_median_pp': 1.1927440277610029, 'mean_gain_pp': 1.5777106163871364, 'sd_pp': 0.9856893417926235, 's0_pp': 1.3679365386488396, 's1_pp': 2.6514008374121656, 's2_pp': 0.7137944731004042}
+lerf12 62.7258 65.7382 67.0395 67.3416 {'split': 'lerf12', 'object_wins': 3, 'objects': 6, 'prompt_wins': 3, 'draws': 0, 'prompts': 6, 'prompt_median_pp': -0.0025643608699181687, 'mean_gain_pp': 1.6033809268296229, 'sd_pp': 1.7373343285232548, 's0_pp': 3.566296104319011, 's1_pp': 0.9804670223853229, 's2_pp': 0.26337965378453454}
+New training runs 12 median train seconds, prep seconds, peak MiB 1.036324595566839 0.4716240745037794 94.27490234375

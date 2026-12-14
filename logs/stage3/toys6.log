@@ -1,0 +1,15 @@
+{"scale": 1.0830317060760672, "median_baseline": 1.164563536643982, "views": 6, "points": 60000, "predicted": true, "seed": 0, "drop_quantile": 0.2, "offload": true, "peak_allocated_gib": 3.266254425048828, "height": 378, "width": 504, "elapsed_s": 18.972304739058018}
+{'step': 1, 'frame': 5, 'loss': 0.28711044788360596, 'sample_psnr': 12.286413192749023}
+{'step': 250, 'frame': 0, 'loss': 0.023176413029432297, 'sample_psnr': 30.21561622619629}
+{'step': 500, 'frame': 3, 'loss': 0.032765943557024, 'sample_psnr': 28.626731872558594}
+{'step': 750, 'frame': 0, 'loss': 0.013912424445152283, 'sample_psnr': 34.07474899291992}
+{'step': 1000, 'frame': 3, 'loss': 0.022083822637796402, 'sample_psnr': 30.987815856933594}
+{'step': 1200, 'frame': 3, 'loss': 0.02391964942216873, 'sample_psnr': 30.700529098510742}
+train PSNR 32.95221487681071 elapsed 6.848760589025915
+frame_00000.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/0.npz (38 regions)
+frame_00001.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/1.npz (41 regions)
+frame_00002.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/2.npz (55 regions)
+frame_00003.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/3.npz (46 regions)
+frame_00004.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/4.npz (39 regions)
+frame_00005.png -> /workspace/sparse-ovgs-20261212/outputs/stage3/toys6/tmplhmlrj97/pending/5.npz (27 regions)
+Scene data/stage3/toys6, geometry outputs/stage3/toys6/vggt6.npz, training views 6, held-out views 0

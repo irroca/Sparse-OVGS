@@ -1,0 +1,4 @@
+# Exact CSV line endings, historical manifests and binary checkpoints must survive checkout.
+* -text
+*.pt binary
+*.npz binary

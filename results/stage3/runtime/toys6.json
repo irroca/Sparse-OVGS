@@ -1,0 +1,59 @@
+{
+  "scene": "toys6",
+  "geometry": "outputs/stage3/toys6/vggt6.npz",
+  "seed": 0,
+  "views": 6,
+  "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_points": 60000,
+  "median_spacing": 0.009291234512105841,
+  "steps": 1200,
+  "depth_weight": 0.0,
+  "fit_s": 6.848760589025915,
+  "trace": [
+    {
+      "step": 1,
+      "frame": 5,
+      "loss": 0.28711044788360596,
+      "sample_psnr": 12.286413192749023
+    },
+    {
+      "step": 250,
+      "frame": 0,
+      "loss": 0.023176413029432297,
+      "sample_psnr": 30.21561622619629
+    },
+    {
+      "step": 500,
+      "frame": 3,
+      "loss": 0.032765943557024,
+      "sample_psnr": 28.626731872558594
+    },
+    {
+      "step": 750,
+      "frame": 0,
+      "loss": 0.013912424445152283,
+      "sample_psnr": 34.07474899291992
+    },
+    {
+      "step": 1000,
+      "frame": 3,
+      "loss": 0.022083822637796402,
+      "sample_psnr": 30.987815856933594
+    },
+    {
+      "step": 1200,
+      "frame": 3,
+      "loss": 0.02391964942216873,
+      "sample_psnr": 30.700529098510742
+    }
+  ],
+  "train_psnr": 32.95221487681071,
+  "peak_allocated_gib": 0.09375476837158203
+}

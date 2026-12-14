@@ -1,0 +1,21 @@
+queries ready 4.369119921699166
+ramen old6 text soft3 71 44.39 28.42 25.81
+ramen old6 text joint 71 33.16 24.61 22.45
+ramen old6 text soft_geo 71 42.96 25.71 25.77
+ramen old6 text random 71 44.33 29.55 28.43
+ramen old6 text pull 71 45.09 28.67 27.28
+ramen old6 text contrast 71 46.72 28.61 26.32
+queries ready 0.9761713230982423
+ramen old12 text soft3 71 44.7 31.19 30.83
+ramen old12 text joint 71 41.91 30.02 29.46
+ramen old12 text soft_geo 71 44.09 28.95 28.8
+ramen old12 text random 71 44.68 32.17 30.55
+ramen old12 text pull 71 44.59 31.85 32.42
+ramen old12 text contrast 71 44.77 31.98 32.72
+queries ready 0.9750338979065418
+ramen new12 text soft3 71 49.32 36.72 32.21
+ramen new12 text joint 71 41.9 33.15 30.29
+ramen new12 text soft_geo 71 44.33 33.74 29.56
+ramen new12 text random 71 49.15 34.78 33.3
+ramen new12 text pull 71 47.96 37.87 35.43
+ramen new12 text contrast 71 48.7 38.59 36.19

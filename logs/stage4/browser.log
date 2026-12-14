@@ -1,0 +1,6 @@
+Synthetic projection, composition, picking, edits, camera and responsive layouts passed.
+Optional text query passed with an intercepted response.
+Fine click request, coordinates, threshold, camera guards and local fallback passed.
+Real scene toys6 715 个高斯 [ 104, 52, 21, 255 ]
+toys6 (325, 85): 685 个高斯 [ 234, 9, 10 ] → [ 42, 103, 177 ] → restored
+Click 已点选物体。降低阈值可扩大选区。 685 个高斯

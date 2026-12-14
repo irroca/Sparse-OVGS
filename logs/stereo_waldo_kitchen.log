@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/sparse-ovgs-20261212/src/stereo.py", line 134, in <module>
+    main()
+  File "/workspace/sparse-ovgs-20261212/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sparse-ovgs-20261212/src/stereo.py", line 116, in main
+    bounds, support = depth_ranges(gray, k, w2c)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sparse-ovgs-20261212/src/stereo.py", line 50, in depth_ranges
+    raise RuntimeError("Fewer than six SIFT triangulations passed geometry checks. Try more views or higher resolution.")
+RuntimeError: Fewer than six SIFT triangulations passed geometry checks. Try more views or higher resolution.

@@ -1,0 +1,14 @@
+{"center_rmse": 0.011557514508239332, "center_rmse_over_median_baseline": 0.026446601684936056, "drop_quantile": 0.2, "elapsed_s": 12.962189437821507, "median_angle_deg": 0.9444625675388842, "median_relative_baseline_error": 0.011676113448491954, "median_relative_focal_error": 0.007236838340759277, "offload": true, "peak_allocated_gib": 3.266254425048828, "points": 60000, "predicted": false, "scale": 0.991058253840057, "seed": 0, "views": 6}
+{'step': 1, 'frame': 5, 'loss': 0.26120737195014954, 'sample_psnr': 13.250598907470703}
+{'step': 250, 'frame': 0, 'loss': 0.159591943025589, 'sample_psnr': 16.71017074584961}
+{'step': 500, 'frame': 3, 'loss': 0.09174323081970215, 'sample_psnr': 21.548139572143555}
+{'step': 750, 'frame': 0, 'loss': 0.10609952360391617, 'sample_psnr': 19.945255279541016}
+{'step': 1000, 'frame': 3, 'loss': 0.07403694838285446, 'sample_psnr': 23.17249298095703}
+{'step': 1200, 'frame': 3, 'loss': 0.07295835018157959, 'sample_psnr': 23.31328582763672}
+train PSNR 22.724106152852375 elapsed 6.134506117086858
+frame_000001.png -> outputs/stage3/ycbv_49/regions/0.npz (36 regions)
+frame_002196.png -> outputs/stage3/ycbv_49/regions/1.npz (16 regions)
+frame_001036.png -> outputs/stage3/ycbv_49/regions/2.npz (21 regions)
+frame_001587.png -> outputs/stage3/ycbv_49/regions/3.npz (16 regions)
+frame_000521.png -> outputs/stage3/ycbv_49/regions/4.npz (24 regions)
+frame_001881.png -> outputs/stage3/ycbv_49/regions/5.npz (22 regions)

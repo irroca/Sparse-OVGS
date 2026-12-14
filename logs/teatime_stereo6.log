@@ -1,0 +1,70 @@
+{'step': 1, 'frame': 158, 'loss': 0.2584053874015808, 'sample_psnr': 12.272790908813477}
+{'step': 250, 'frame': 10, 'loss': 0.036167263984680176, 'sample_psnr': 28.26589584350586}
+{'step': 500, 'frame': 39, 'loss': 0.02429858222603798, 'sample_psnr': 34.965511322021484}
+{'step': 750, 'frame': 10, 'loss': 0.020995698869228363, 'sample_psnr': 33.24955749511719}
+{'step': 1000, 'frame': 39, 'loss': 0.018638363108038902, 'sample_psnr': 37.15937042236328}
+{'step': 1200, 'frame': 39, 'loss': 0.02036738023161888, 'sample_psnr': 36.01700210571289}
+train PSNR 33.88305632273356 elapsed 6.3385304706171155
+{
+  "scene": "teatime",
+  "train_views": 6,
+  "test_views": 6,
+  "threshold": 0.5,
+  "queries": [
+    "apple",
+    "bag of cookies",
+    "bear nose",
+    "coffee",
+    "coffee mug",
+    "dall-e brand",
+    "hooves",
+    "paper napkin",
+    "plate",
+    "sheep",
+    "stuffed bear",
+    "tea in a glass",
+    "three cookies",
+    "yellow pouf"
+  ],
+  "psnr": 10.986921151479086,
+  "results": {
+    "equal_3": {
+      "pairs": 59,
+      "iou": 0.05763648025294691,
+      "hit_box": 0.3559322033898305,
+      "hit_mask": 0.3389830508474576,
+      "precision": 0.2052198838280717,
+      "recall": 0.06626160777930407,
+      "empty": 0.4915254237288136
+    },
+    "visibility_3": {
+      "pairs": 59,
+      "iou": 0.06940195155290156,
+      "hit_box": 0.288135593220339,
+      "hit_mask": 0.22033898305084745,
+      "precision": 0.23245723674050567,
+      "recall": 0.08260311188763694,
+      "empty": 0.3389830508474576
+    },
+    "equal_6": {
+      "pairs": 59,
+      "iou": 0.049154563516701166,
+      "hit_box": 0.4406779661016949,
+      "hit_mask": 0.4406779661016949,
+      "precision": 0.197847522637504,
+      "recall": 0.05448505846845802,
+      "empty": 0.6610169491525424
+    },
+    "visibility_6": {
+      "pairs": 59,
+      "iou": 0.06389199149323718,
+      "hit_box": 0.3220338983050847,
+      "hit_mask": 0.2711864406779661,
+      "precision": 0.20674227148021243,
+      "recall": 0.07577898576817149,
+      "empty": 0.3050847457627119
+    }
+  },
+  "elapsed_s": 8.291837939992547,
+  "peak_allocated_gib": 0.5719943046569824
+}

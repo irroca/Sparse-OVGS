@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从一句话到一组三维高斯 · Sparse OVGS</title>
+<style>
+:root{--paper:#fff;--ink:#182c32;--text:#30424a;--accent:#006d65;--line:#d8e2e1;--soft:#f3f8f7;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--text);background:var(--paper);scroll-padding-top:92px}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:#98bfbb;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,summary:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #0d8575;outline-offset:3px}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+.bar,.layout{margin:auto;width:min(1180px,91vw)}
+.bar,.brand,.tools,footer,.kicker{display:flex;align-items:center}
+.bar,footer{justify-content:space-between}
+.bar{height:65px}
+.brand{font-size:18px;letter-spacing:-.03em;font-weight:700;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--accent)}
+.tools{font-size:13px;gap:22px}
+.tools a{text-decoration:none}
+button{appearance:none;font:inherit;font-weight:600;color:var(--accent);background:var(--paper);
+       border-radius:5px;border:1px solid #aacac5;padding:7px 13px;cursor:pointer}
+button:hover{background:var(--soft)}
+.progress{position:absolute;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:clamp(34px,5.1vw,80px);padding:58px 0 72px}
+aside nav{position:sticky;top:100px;max-height:calc(100vh - 125px);overflow:auto;scrollbar-width:thin}
+.eyebrow,.kicker{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.075em}
+.kicker{gap:12px}
+.kicker span{height:1px;background:#75ada6;width:34px}
+.eyebrow{padding-bottom:16px}
+nav a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:5px;font-size:14px;padding:8px 12px;
+      color:#57676f;line-height:1.55;text-decoration:none;border-left:2px solid #e4ebea;overflow-wrap:anywhere}
+nav span{font-size:12px;line-height:1.85;color:#728387;font-variant-numeric:tabular-nums}
+nav a[aria-current],nav a:hover{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+nav a[aria-current]{font-weight:600}
+nav a[aria-current] span{color:inherit}
+.compact{display:none}
+main{min-width:0;max-width:880px}
+article{font-size:16px;line-height:1.94;text-wrap:pretty;overflow-wrap:anywhere}
+h1,h2,h3,h4,strong{color:var(--ink)}
+h1,h2,h3,h4{line-height:1.45;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(30px,3.05vw,42px);letter-spacing:-.025em;line-height:1.36;margin:16px 0 22px}
+h2{font-size:26px;font-weight:650;margin:58px 0 20px;padding-top:28px;border-top:1px solid var(--line)}
+h3{font-size:20px;margin:32px 0 14px}
+h4{font-size:17px;margin:24px 0 12px}
+p{margin:14px 0}
+ul,ol{padding-left:1.55em}
+li::marker{color:var(--accent);font-weight:600}
+li+li{margin-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+blockquote{margin:24px 0;border-left:3px solid var(--accent);background:var(--soft);padding:4px 22px}
+code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:not(pre)>code{font-size:.89em;padding:2px 5px;background:#eff4f4;color:#20515b;border-radius:3px}
+pre,.sheet,.math{overflow-x:auto;scrollbar-width:thin;max-width:100%}
+pre{white-space:pre;padding:18px 22px;font-size:13.5px;line-height:1.7;color:#e4f8f6;background:#193637;border-radius:6px}
+.sheet{margin:24px 0;border-top:2px solid #509388;border-bottom:1px solid #9fb7b4}
+table{width:100%;font-size:14px;line-height:1.6;border-spacing:0;text-align:left;
+      font-variant-numeric:tabular-nums;overflow-wrap:normal}
+td,th{padding:11px 13px;vertical-align:top;min-width:5.5em}
+td:first-child,th:first-child{min-width:9em}
+th{background:#edf5f3;color:#1b5750;vertical-align:bottom;font-weight:600}
+td{border-top:1px solid #e4ebea}
+tbody tr:nth-child(even){background:#f8faf9}
+tbody tr:hover{background:#edf6f3}
+td strong{color:var(--accent)}
+figure{margin:28px 0;text-align:center}
+img{max-width:100%;height:auto;vertical-align:middle}
+figure img{border-radius:4px}
+figcaption{margin:8px 0;font-size:13px;color:#62747b;line-height:1.6}
+.math{color:var(--ink)}
+.math.block{margin:24px 0;padding:18px 16px;background:#f7f9f9;border-left:2px solid #98bfbb;font-size:1.08em}
+.math.inline{display:inline-block;vertical-align:middle;padding:3px 1px}
+math{white-space:nowrap;font-family:"STIX Two Math","Cambria Math","STIXGeneral",math}
+.math.block math{display:block math;width:max-content;margin:auto}
+footer{font-size:14px;margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:960px){
+  .layout{display:block;padding:28px 0 50px}
+  main{margin:auto}
+  aside{display:none}
+  .compact{display:block;margin-bottom:30px;border-block:1px solid var(--line)}
+  summary{padding:11px 0;font-size:14px;cursor:pointer;color:var(--accent);font-weight:600}
+  .compact nav{padding-bottom:12px}
+}
+@media(max-width:560px){
+  .bar{height:56px}
+  .brand{font-size:16px;gap:5px}
+  .brand svg{width:28px}
+  .tools{gap:10px;font-size:12px}
+  button{padding:6px 8px}
+  .layout,.bar{width:90vw}
+  h1{font-size:28px}
+  h2{font-size:22px;margin-top:38px;padding-top:20px}
+  h3{font-size:18px}
+  article{font-size:15.5px;line-height:1.85}
+  td,th{padding:9px 10px}
+  pre,.math.block{padding:14px 12px}
+  blockquote{padding-inline:15px}
+}
+@page{
+  size:A4;margin:16mm 16mm 18mm;
+  @bottom-left{content:"Sparse OVGS";font:9pt sans-serif;color:#52676d}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9pt sans-serif;color:#52676d}
+}
+@media print{
+  header,aside,.compact,footer{display:none}
+  .layout,main{display:block;width:100%;max-width:none;margin:0;padding:0}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  article{font-size:10pt;line-height:1.53}
+  .sheet,pre,li,p:has(>strong:first-child){break-inside:avoid}
+  p:has(+.math.block),p:has(+.sheet){break-after:avoid}
+  article:has([id="12-项目验收与结论边界"]) :is(h2:not(:first-of-type),[id="逐物体的绝对精度"],[id="香蕉-高分匹配也会补错区域"],[id="实际耗时与显存"],[id="固定每一条提示实际选中的高斯数"]){break-before:page}
+  article:has([id="12-项目验收与结论边界"]) h2:is([id^="4-"],[id^="5-"],[id^="6-"],[id^="12-"]){break-before:auto}
+  h1{font-size:23pt}h2{font-size:16pt;margin:18pt 0 8pt;padding-top:12pt}h3{font-size:13pt;margin:13pt 0 6pt}
+  p,ul,ol{margin:5pt 0;orphans:2;widows:2}
+  .sheet,pre,.math{overflow:visible}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8pt;color:var(--ink);background:#eff4f4}
+  .sheet,.math.block,figure{margin:7pt 0}
+  table{font-size:8.3pt;table-layout:auto;overflow-wrap:anywhere}
+  td,th,td:first-child,th:first-child{min-width:0;padding:3.75pt}
+  thead{display:table-header-group}
+  tr,figure,blockquote,.math.block{break-inside:avoid}
+  .math.block{font-size:9.5pt;padding:7pt}
+  .math.block math{zoom:var(--fit,1)}
+  figure img{max-height:195mm}
+  figcaption{font-size:8.5pt}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar">
+  <a href="#top" class="brand" aria-label="回到报告开头">
+    <svg width="36" height="30" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.5" transform="rotate(-33 18 15)">
+        <ellipse cx="18" cy="9" rx="14" ry="5"/>
+        <ellipse cx="18" cy="15" rx="14" ry="5"/>
+        <ellipse cx="18" cy="21" rx="14" ry="5" fill="currentColor" fill-opacity=".12"/>
+      </g>
+    </svg>Sparse OVGS
+  </a>
+  <div class="tools"><a href="stage1-3-review.md">Markdown 原文</a><button type="button" onclick="window.print()">打印 / PDF</button></div>
+</div><div class="progress"></div></header>
+<div class="layout">
+  <aside><nav aria-label="目录"><div class="eyebrow">报告目录</div><a href="#1-先明确什么算选对了"><span>01</span>先明确什么算选对了</a>
+<a href="#2-统一的几何和可微渲染管线"><span>02</span>统一的几何和可微渲染管线</a>
+<a href="#3-第一阶段为什么更多照片有时选得更差"><span>03</span>第一阶段，为什么更多照片有时选得更差</a>
+<a href="#4-第二阶段多视角一致性改善了什么"><span>04</span>第二阶段，多视角一致性改善了什么</a>
+<a href="#5-第三阶段从可训练身份向量到单点编辑"><span>05</span>第三阶段，从可训练身份向量到单点编辑</a>
+<a href="#6-同一掩码的传播实验"><span>06</span>同一掩码的传播实验</a>
+<a href="#7-第四阶段的入口墙面为什么会被改色"><span>07</span>第四阶段的入口，墙面为什么会被改色</a>
+<a href="#8-工程代价与复核路径"><span>08</span>工程代价与复核路径</a></nav></aside>
+  <main>
+    <details class="compact"><summary>报告目录</summary><nav aria-label="章节导航"><a href="#1-先明确什么算选对了"><span>01</span>先明确什么算选对了</a>
+<a href="#2-统一的几何和可微渲染管线"><span>02</span>统一的几何和可微渲染管线</a>
+<a href="#3-第一阶段为什么更多照片有时选得更差"><span>03</span>第一阶段，为什么更多照片有时选得更差</a>
+<a href="#4-第二阶段多视角一致性改善了什么"><span>04</span>第二阶段，多视角一致性改善了什么</a>
+<a href="#5-第三阶段从可训练身份向量到单点编辑"><span>05</span>第三阶段，从可训练身份向量到单点编辑</a>
+<a href="#6-同一掩码的传播实验"><span>06</span>同一掩码的传播实验</a>
+<a href="#7-第四阶段的入口墙面为什么会被改色"><span>07</span>第四阶段的入口，墙面为什么会被改色</a>
+<a href="#8-工程代价与复核路径"><span>08</span>工程代价与复核路径</a></nav></details>
+    <div class="kicker">三维视觉与多模态学习 <span></span> 实验报告</div>
+    <article><h1 id="从一句话到一组三维高斯">从一句话到一组三维高斯</h1>
+<p>前三阶段实验复盘 · 2026 年 12 月 12–13 日</p>
+<p><strong>给定 6–12 张稀疏视角照片，用户想改色的物体，在换个角度后还会被准确选中吗？</strong> 这里有两处可能出错。对于“戴帽子的橡皮鸭”，语言检索可能看中另一只鸭子。即使用户已经点对目标，三维传播还可能把墙面带进选区。前两阶段研究如何利用多视角信息挑选候选区域，第三阶段固定用户给出的一个正点，单独检验三维传播。</p>
+<p>最有用的发现是，<strong>热图排序、二值分割和真正用于编辑的高斯集合，可以给出不同的模型排名</strong>。第二阶段在一组 12 视角实验中把分割提高了 3.45 个百分点，交换像素排序和预测面积后发现，其中 3.32 点来自面积项。第三阶段的一次像素对比训练取得了 93.36% 的像素 AP，实际高斯编辑投影 IoU 却只有 41.95%。这两次反例决定了后续的评测方式。</p>
+<p><a href="results.md">首轮记录</a> · <a href="stage2-results.md">候选重排</a> · <a href="stage3-results.md">实例训练</a> · <a href="../results/stage3/editor/toys6/index.html">可操作的三维场景</a></p>
+<h2 id="1-先明确什么算选对了">1　先明确什么算选对了</h2>
+<p>用户给出英文短语，或者在一个训练视角中点击目标。系统计算每枚高斯的分数 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>i</mi></msub></mrow></math></span>，把选中的高斯索引保存下来，之后所有相机共用这个集合。编辑器改色时替换这些高斯的颜色，隐藏时移除其可见贡献。切换相机不会重新做一次语义分割。</p>
+<h3 id="数据与划分">数据与划分</h3>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输入与留出</th>
+<th>实际评测单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LERF-OVS 纯文本</td>
+<td>4 个场景，每场景 6 或 12 张输入，合计 22 张留出图</td>
+<td>每个切分 208 个有标注的图词对，分别来自茶桌 59、拉面 71、玩偶 56、厨房 22</td>
+</tr>
+<tr>
+<td>LERF-OVS 单点</td>
+<td>玩偶场景，6 张和 12 张共用相同的 6 个手工正点</td>
+<td>两只鸭子、两把椅子、两个苹果，合计每种配置 17 个有标注的图词对</td>
+</tr>
+<tr>
+<td>YCB-Video 纯文本</td>
+<td>BOP 版场景 48 和 49，各 6 张输入、5 张留出</td>
+<td>5 个和 4 个物体实例，共 8 个不同查询词、45 个图词对</td>
+</tr>
+<tr>
+<td>YCB-Video 单点</td>
+<td>每个物体依次在 6 张输入图各点一次，每次独立运行</td>
+<td>9 个物体 × 6 个提示相机 × 5 个留出相机，每种子 270 条观测</td>
+</tr>
+<tr>
+<td>原图建模演示</td>
+<td>玩偶场景 6 张 JPG，全部参与拟合</td>
+<td>检验无标定建模到交互的完整流程，没有留出图</td>
+</tr>
+</tbody>
+</table></div>
+<p>LERF-OVS 先保留全部标注帧，再排除前后各两帧，从剩余序列分层取 12 张。原 6 张是原 12 张的子集。换 12 张时额外排除原训练帧及其前后各两帧，留出图保持不变。相机来自全序列 COLMAP 标定。YCB-Video 在每个场景内按已知相机中心做最远点采样，取前 6 张建模、后 5 张评测。项目使用数据集测试序列的自定义划分，结果不能作为官方排行榜成绩。</p>
+<p>YCB-Video 的正点来自训练图可见标注中距离背景最远的像素，模拟理想用户的一次点击。独立脚本只将相机编号和坐标传给点击模型，实际传播不读取训练真值形状。文本分支使用场景预定义查询词，未标注的图词组合不计作负例。留出掩码用于评分和明确标出的事后诊断。后续方案参考了前序实验结果，因此反复使用过的场景属于开发数据。</p>
+<p><a href="../src/prepare.py">切分代码</a> · <a href="../src/resplit.py">替换训练相机</a> · <a href="stage3-dataset.md">外部数据来源、标定和许可</a> · <a href="../configs/lerf_clicks.json">玩偶正点</a> · <a href="../src/ycbv_clicks.py">YCB-V 正点生成器</a></p>
+<h3 id="分清三种输出">分清三种输出</h3>
+<p>设 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>v</mi></msub></mrow></math></span> 是相机 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 对三维高斯属性的渲染矩阵，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 是留出图中目标的可见像素集合。下面的比较均在同一分辨率下进行。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>输出</th>
+<th>计算</th>
+<th>能回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续热图</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>v</mi></msub><mo>&#x0003D;</mo><msub><mi>W</mi><mi>v</mi></msub><mi>S</mi></mrow></math></span></td>
+<td>每张图内按分数降序，合并同分像素，计算 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi></mrow><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>k</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>R</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>P</mi><mi>k</mi></msub></mrow></math></span>。目标像素是否排在前面？</td>
+</tr>
+<tr>
+<td>热图掩码</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mi>:</mi><msub><mi>H</mi><mrow><mi>v</mi><mi>p</mi></mrow></msub><mo>&#x02265;</mo><mi>t</mi><mo stretchy="false">&#x0007D;</mo></mrow></math></span></td>
+<td>固定 0.5 或相对阈值 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mn>0.15</mn><mo>&#x0002C;</mo><mn>0.5</mn><mo>max</mo><msub><mi>H</mi><mi>v</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。当前分数尺度能否产生合适的分割范围？</td>
+</tr>
+<tr>
+<td>编辑投影</td>
+<td><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn mathvariant="bold">1</mn><mo stretchy="false">[</mo><msub><mi>S</mi><mi>i</mi></msub><mo>&#x02265;</mo><msub><mi>t</mi><mi>g</mi></msub><mo stretchy="false">]</mo></mrow></math></span>，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>v</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mi>:</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>v</mi></msub><mi>B</mi><msub><mo stretchy="false">&#x00029;</mo><mi>p</mi></msub><mo>&#x02265;</mo><mn>0.5</mn><mo stretchy="false">&#x0007D;</mo></mrow></math></span></td>
+<td>高斯只能整枚选中时，这批高斯在新图上覆盖了什么？第三阶段追加实验主指标固定 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math></span>。</td>
+</tr>
+</tbody>
+</table></div>
+<p>对预测集合 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span>，IoU 为 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x02229;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo>&#x0222A;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，精确率分母是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>A</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，召回率分母是 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mi>Y</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span>，空预测精确率记零。以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>E</mi><mi>v</mi></msub></mrow></math></span> 代替 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math></span> 即得到相应的编辑指标。定位命中率取热图最大值像素是否落在同词任一标注框内，常数热图判失败。RGB 的 PSNR 对每帧分别取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow></mrow></math></span>，RGB 归一到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>。</p>
+<p>主表先在每场景内平均观测，再对场景等权，最后平均训练种子。增益在四舍五入前配对计算。多帧和种子会重复使用同一物体与同一几何。LERF-OVS 同名轮廓取并集。以上分数均为二维留出投影指标，无法测量不可见表面的三维归属、真实三维实例 AP 或删除后暴露的背景质量。</p>
+<p><a href="../src/metrics.py">基础指标</a> · <a href="../src/transfer.py">像素 AP</a> · <a href="../src/stage3.py">编辑投影</a> · <a href="../src/stage3_report.py">统计汇总</a></p>
+<h2 id="2-统一的几何和可微渲染管线">2　统一的几何和可微渲染管线</h2>
+<p><strong>从相机到世界坐标。</strong> 世界点满足 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mi>c</mi></msub><mo>&#x0003D;</mo><mi>R</mi><msub><mi>X</mi><mi>w</mi></msub><mo>&#x0002B;</mo><mi>t</mi></mrow></math></span>，相机中心 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>R</mi><mo>&#x022A4;</mo></msup><mi>t</mi></mrow></math></span>。对像素索引 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 使用中心坐标 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mi>p</mi><mo stretchy="false">&#x0007E;</mo></mover><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo>&#x0002B;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mi>v</mi><mo>&#x0002B;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup></mrow></math></span>。若 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math></span> 是沿相机光轴的深度，则</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>w</mi></msub><mo>&#x0003D;</mo><msup><mi>R</mi><mo>&#x022A4;</mo></msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>d</mi><msup><mi>K</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mover><mi>p</mi><mo stretchy="false">&#x0007E;</mo></mover><mo>&#x02212;</mo><mi>t</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>图像缩放同步调整相机内参。YCB-V 的平移由毫米换为米，主点先加 0.5 再缩放。已标定实验用训练图预测 VGGT 深度，将已知与预测相机中心间距的比值在有效相机对上取中位数，用它统一深度尺度，再用已知训练相机反投影。只输入 JPG 的演示由 VGGT 同时预测内外参与深度，按有效深度中位数归一化，绝对物理尺度未知。</p>
+<p><strong>拟合与冻结。</strong> 各视角按预算抽取高置信度点，总数上限 60,000。以相邻三点平均距离初始化尺度，优化位置、单位四元数、各向异性尺度、不透明度和 RGB。Adam 迭代 1,200 步，使用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.8</mn><mspace width="0.167em" /><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mn>0.2</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi></mrow><mrow><mn>7</mn><mi>&#x000D7;</mi><mn>7</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span>。主实验深度项权重为零，不增密。随后冻结上述全部参数，语言和实例消融共用几何，避免把重新拟合产生的波动计入语义收益。</p>
+<p><strong>把遮挡计算用于反投影。</strong> 对像素 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span>，按深度从近到远合成。第 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math></span> 枚高斯的权重是</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>&#x003B1;</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><msub><mo>&#x0220F;</mo><mrow><mi>j</mi><mo>&#x0003C;</mo><mi>i</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B1;</mi><mrow><mi>p</mi><mi>j</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>F</mi><mi>p</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>W</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><msub><mi>f</mi><mi>i</mi></msub><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>几何和不透明度固定后，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span> 对高斯属性 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span> 为线性函数。用掩码 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math></span> 作为渲染输出的上游梯度，就能得到</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mo>&#x0003D;</mo><msub><mo>&#x02207;</mo><mi>f</mi></msub><mi>&#x027E8;</mi><mi>W</mi><mi>f</mi><mo>&#x0002C;</mo><mi>M</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><msup><mi>W</mi><mo>&#x022A4;</mo></msup><mi>M</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>D</mi><mo>&#x0003D;</mo><msup><mi>W</mi><mo>&#x022A4;</mo></msup><mn mathvariant="bold">1</mn><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p><span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></math></span> 是高斯在前景内的可见贡献，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span> 是它在整张图里的总可见贡献。二者的单位都是像素贡献量，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math></span> 可以大于 1。实现只需给渲染器输入可求导的占位属性，额外增加一个全一上游通道即可同时得到两者。这样保留了遮挡关系，也无需显式存储像素数乘高斯数的大矩阵。</p>
+<p>在一个 32×24 的合成场景中，测试程序用单位基渲染单独构造 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math></span>，验证前向和伴随内积、中心有限差分、旋转相机投影往返及半像素约定。对比损失反传时，可见身份参数梯度范数非零，相机后方的测试高斯梯度为零，冻结的几何参数没有梯度。</p>
+<p><a href="../src/vggt_geometry.py">标定几何</a> · <a href="../src/import_views.py">无标定原图入口</a> · <a href="../src/fit.py">3DGS 拟合</a> · <a href="../src/evaluate.py">伴随实现</a> · <a href="../tests/test_gradient.py">梯度测试</a> · <a href="../logs/stage3/tests.log">第三阶段测试日志</a></p>
+<h2 id="3-第一阶段为什么更多照片有时选得更差">3　第一阶段，为什么更多照片有时选得更差</h2>
+<p>茶桌场景的第 140 帧给出了直接反例。保持传统立体几何的 12 视角拟合结果不动，查询 “tea in a glass”，语义输入从前 3 张增加到 12 张，同帧 IoU 从 55.77% 跌至 0.09%。每张图都要交出一个最高分区域。目标被遮挡或检索错误时，错误票会稀释正确票。</p>
+<p>先排查几何。传统流程用 SIFT 三角化确定深度范围，再做 128 个逆深度平面匹配。厨房的 6 视角输入未通过有效匹配检查，保留为失败。仅在两种方法都成功的另三个场景、几何种子 0、固定 6 个语义视角、阈值 0.5 下比较，传统 6 张和 VGGT 6 张的留出 PSNR 分别为 12.01、14.62 dB，mIoU 为 6.15%、26.55%。两种方法的点筛选也有差异，结论只适用于这两条初始化流程。VGGT 在厨房 6 张上的训练 PSNR 为 37.42 dB，留出仅 7.70 dB，几何仍会限制跨视角传播。</p>
+<p>语义侧使用冻结的 SAM 2.1 Tiny，以 24×24 网格生成每图最多 100 个去重区域。裁剪时保留少量背景，CLIP ViT-B/16 编码图像区域和英文短语。取每帧最高余弦 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>v</mi></msub></mrow></math></span> 的掩码，按下式融合</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>v</mi></msub><msub><mi>w</mi><mi>v</mi></msub><msub><mi>N</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup><mo>&#x0002C;</mo><msub><mo>&#x02211;</mo><mi>v</mi></msub><msub><mi>w</mi><mi>v</mi></msub><msub><mi>D</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>v</mi></msub><mo>&#x0003D;</mo><mi>exp</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>v</mi></msub><mo>&#x02212;</mo><msub><mo>max</mo><mi>u</mi></msub><msub><mi>s</mi><mi>u</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>0.03</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+</div>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>固定 0.5 的热图 mIoU</th>
+<th style="text-align:right">可见性融合，全部权重为 1</th>
+<th style="text-align:right">加 CLIP 权重</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传统 12 张，除茶桌外三场景，三种训练顺序</td>
+<td style="text-align:right">9.03%</td>
+<td style="text-align:right">11.12%</td>
+<td>首轮原定比较，提升 2.09 点</td>
+</tr>
+<tr>
+<td>VGGT 12 张，四场景，种子 0</td>
+<td style="text-align:right">25.63%</td>
+<td style="text-align:right">31.41%</td>
+<td>扩展比较，32 次随机置乱权重均值为 25.68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>置乱保留权重分布，破坏它和具体视角的对应关系。原配权重更好，说明对应关系包含有用信息。CLIP 得分仍可能偏向相似邻物，也没有校准成遮挡概率。仅把传统基线阈值从 0.5 调到 0.25 就能使 9.03% 升至 16.32%，因此后续还需要检查阈值敏感性。</p>
+<p><a href="protocol.md">首轮协议</a> · <a href="../src/regions.py">掩码与图文特征</a> · <a href="../results/all.csv">逐配置记录</a> · <a href="../results/index.html">失败案例图集</a></p>
+<h2 id="4-第二阶段多视角一致性改善了什么">4　第二阶段，多视角一致性改善了什么</h2>
+<h3 id="排除选帧巧合">排除选帧巧合</h3>
+<p>固定 12 视角模型，在每个场景枚举 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mn>12</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo>&#x0002B;</mo><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mn>12</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>145</mn></mrow></math></span> 种语义相机组合，共 4,580 组。四场景等权的可见性融合 mIoU 随 3、6、12 个语义视角为 22.76%、24.61%、25.63%。茶桌原来选的前 3 张位于所有三张组合的第 98.18 百分位。取全部组合平均后，3 张对 12 张的优势从 17.63 点降至 1.61 点。部分错误票确实有害，但一个优质子集不足以支持普遍减少输入视角。</p>
+<h3 id="从改权重到更换候选">从改权重到更换候选</h3>
+<p>留出图上的事后分析显示，CLIP 第一名平均 IoU 为 49.29%，若借助真值在前三名挑最好者可达 59.97%。这项诊断只说明前三候选值得研究。实际推理仅使用训练图。</p>
+<p>对当前视角 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math></span> 的候选，令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>N</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub></mrow></math></span>。完全排除当前相机后，用其他相机首选掩码融合得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></math></span>。以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>v</mi></mrow></msub><mo>&#x0002C;</mo><msub><mo>&#x02211;</mo><mrow><mi>u</mi><mo>&#x02260;</mo><mi>v</mi></mrow></msub><msub><mi>D</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span> 限制共同可见区域，计算</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>J</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub><mo>min</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup><mo>&#x0002C;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mi>r</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mn>4</mn><mi>J</mi><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>联合方法在前三名中选择 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002F;</mo><mn>0.03</mn><mo>&#x0002B;</mo><mi>log</mi><mi>r</mi></mrow></math></span> 最大的区域，并把所选候选的文本权重乘以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span>。无共同支持时 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span>。另一个简化方法 soft3 用温度 0.03 对前三个文本分数做 softmax，先混合帧内候选，再用首选文本分数给各视角加权。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>原 12 张，四场景，三种几何训练顺序</th>
+<th style="text-align:right">固定 0.5</th>
+<th style="text-align:right">固定 0.25</th>
+<th style="text-align:right">相对阈值，无平滑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLIP 首选加权</td>
+<td style="text-align:right">31.36%</td>
+<td style="text-align:right">33.89%</td>
+<td style="text-align:right">35.41%</td>
+</tr>
+<tr>
+<td>保留首选，只追加共视权重</td>
+<td style="text-align:right">33.37%</td>
+<td style="text-align:right">35.51%</td>
+<td style="text-align:right">36.53%</td>
+</tr>
+<tr>
+<td>重排候选，保留原视角权重</td>
+<td style="text-align:right">33.88%</td>
+<td style="text-align:right">35.87%</td>
+<td style="text-align:right">36.24%</td>
+</tr>
+<tr>
+<td>联合重排与加权</td>
+<td style="text-align:right"><strong>34.72%</strong></td>
+<td style="text-align:right"><strong>36.63%</strong></td>
+<td style="text-align:right">36.82%</td>
+</tr>
+<tr>
+<td>soft3</td>
+<td style="text-align:right">14.02%</td>
+<td style="text-align:right">36.50%</td>
+<td style="text-align:right"><strong>38.31%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原定 0.5 下联合方法提升 3.37 点，配对增益的种子样本标准差为 0.10 点。精确率从 49.29% 到 49.60%，召回率从 35.22% 到 39.53%，框内定位率却从 55.44% 降至 54.16%。soft3 的平均热图峰值仅 0.483，固定 0.5 会让 52.32% 的预测为空。相对阈值揭示了这条简单基线的价值，后续文本分支保留它。</p>
+<h3 id="面积和排序的交叉对照">面积和排序的交叉对照</h3>
+<p>令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span> 表示按方法 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math></span> 的像素排序，取方法 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math></span> 在阈值 0.5 下的预测像素数，再计算 IoU。以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math></span> 表示 CLIP 首选加权，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math></span> 表示联合方法。固定两种面积分别换排序，再平均差值，得到排序项。固定两种排序分别换面积，得到面积项。相加恰为总差值，整个预算来自预测，不用真值面积。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>几何种子 0</th>
+<th style="text-align:right">固定 0.5 的 mIoU，C → J</th>
+<th style="text-align:right">像素 AP，C → J</th>
+<th style="text-align:right">排序项</th>
+<th style="text-align:right">面积项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 12 张</td>
+<td style="text-align:right">31.41% → 34.86%</td>
+<td style="text-align:right">51.46% → 51.12%</td>
+<td style="text-align:right">+0.13 点</td>
+<td style="text-align:right">+3.32 点</td>
+</tr>
+<tr>
+<td>原 6 张</td>
+<td style="text-align:right">23.69% → 28.26%</td>
+<td style="text-align:right">40.04% → 41.71%</td>
+<td style="text-align:right">+2.21 点</td>
+<td style="text-align:right">+2.35 点</td>
+</tr>
+<tr>
+<td>换 12 张</td>
+<td style="text-align:right">29.72% → 34.38%</td>
+<td style="text-align:right">54.25% → 52.56%</td>
+<td style="text-align:right">+0.52 点</td>
+<td style="text-align:right">+4.14 点</td>
+</tr>
+</tbody>
+</table></div>
+<p>原 12 张中，每图词对的场景等权平均预测面积从约 3,246 像素增加到 4,517。仅给旧排序配上新面积就有 34.36%。这一分解解释了两套具体预测的差异，不能据此给所有物体统一放大掩码。</p>
+<p><strong>一个反例改变了研究方向。</strong> 厨房里只把训练第 86 帧的黄色工作台改选为后方挡板，保持原视角权重不变，留出第 53 帧 IoU 从 70.84% 跌至 5.88%。另外，两只配饰不同的橡皮鸭在 12 张训练图里有 10 张选到了同一首选区域，重排后仍有 8 张相同。多个相机可以一致地指向错误物体。后续把“选的是谁”和“选中后往哪里传播”拆成了两个任务。</p>
+<p><a href="../results/stage2/subset_summary.csv">组合分布</a> · <a href="../src/consensus.py">重排实现</a> · <a href="../results/stage2/macro.csv">主表</a> · <a href="../results/stage2/transfer.csv">跨相机</a> · <a href="../results/stage2/area_summary.csv">等面积实验</a> · <a href="../results/stage2/switches.csv">逐图替换与撤回</a></p>
+<h2 id="5-第三阶段从可训练身份向量到单点编辑">5　第三阶段，从可训练身份向量到单点编辑</h2>
+<h3 id="训练什么梯度怎样传递">训练什么，梯度怎样传递</h3>
+<p>每个场景为 60,000 枚高斯各分配 16 维向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow></math></span>，共 960,000 个标量。场景间独立初始化，基础模型保持冻结。重叠的 SAM 区域由小到大分配互斥像素，剩余面积至少 32 像素才保留，每个有效区域有放回采样 64 个像素。每步取一张训练图，渲染单位向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>z</mi><mi>i</mi></msub><mo fence="false" stretchy="false">&#x02016;</mo></mrow></math></span>。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mi>p</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msub><mi>W</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>f</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>F</mi><mi>p</mi></msub></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>F</mi><mi>p</mi></msub><mo fence="false" stretchy="false">&#x02016;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003BC;</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mo>normalize</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>64</mn></mrow></mfrac><msub><mo>&#x02211;</mo><mrow><mi>p</mi><mo>&#x02208;</mo><mi>j</mi></mrow></msub><msub><mi>f</mi><mi>p</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>同帧其余区域的原型作为负类。对区域 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span> 的单位样本向量 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math></span>，损失为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>f</mi><mo>&#x022A4;</mo></msup><msub><mi>&#x003BC;</mi><mi>j</mi></msub><mo>&#x02212;</mo><mi>log</mi><mfrac><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><msup><mi>f</mi><mo>&#x022A4;</mo></msup><msub><mi>&#x003BC;</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mo>&#x02211;</mo><mi>k</mi></msub><mi>exp</mi><mo stretchy="false">&#x00028;</mo><msup><mi>f</mi><mo>&#x022A4;</mo></msup><msub><mi>&#x003BC;</mi><mi>k</mi></msub><mo>&#x0002F;</mo><mn>0.1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>第一项拉近区域内部特征，第二项要求样本能区分同帧的不同区域。原型也参与反向传播。对非零向量，像素分支的梯度满足</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>z</mi><mi>i</mi></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi><mo>&#x02212;</mo><msub><mi>e</mi><mi>i</mi></msub><msubsup><mi>e</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>z</mi><mi>i</mi></msub><mo fence="false" stretchy="false">&#x02016;</mo></mrow></mfrac><msub><mo>&#x02211;</mo><mi>p</mi></msub><msub><mi>W</mi><mrow><mi>p</mi><mi>i</mi></mrow></msub><mfrac><mrow><mo>&#x02202;</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi></mrow></msub></mrow><mrow><mo>&#x02202;</mo><msub><mi>F</mi><mi>p</mi></msub></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>同一高斯在不同相机中可见时，各视角依次更新同一份参数。模型没有假设两张图的第 7 个 SAM 区域对应同一实例。代价是，同一物体的局部和整体可能被当成负类。</p>
+<p><strong>第二层监督直接作用于单枚高斯。</strong> 一个像素可能由多个向量相加而成，合成方向正确时，其中个别向量仍可能偏离目标。对每个训练区域，筛选 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003E;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>4</mn></mrow></msup></mrow></math></span> 且 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>&#x0002F;</mo><msub><mi>D</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0.8</mn></mrow></math></span> 的高斯，按 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></math></span> 加权有放回抽取 64 枚，把它们的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span> 直接送入同一损失，仍使用像素原型。区域无合格高斯时跳过该区域的高斯项。两个分支分别求均值后相加。Adam 学习率 0.025，训练 300 步，同一种子各分支复用初始化和像素采样序列。</p>
+<p>例如玩偶 12 张、种子 0 的双层模型更新了 58,120 枚高斯，前 50 步和后 50 步的平均损失为 1.650 和 0.187，最后 50 步平均梯度范数为 0.0434。低训练损失只说明优化在进行，是否适合编辑仍由留出图决定。</p>
+<p><a href="../src/instance.py">训练代码</a> · <a href="../results/stage3/old12/figurines/s0/dual.json">损失与梯度原始记录</a> · <a href="stage3-protocol.md">首轮协议</a> · <a href="stage3-refine-protocol.md">追加协议</a></p>
+<h3 id="第一轮失败先把基线做强">第一轮失败，先把基线做强</h3>
+<p>玩偶原 12 张、实例种子 0、17 个留出图词对。固定每个点击对应的自动 SAM 区域，用其可见贡献加权形成单位特征原型，再将余弦相似度从 0.6 到 1 线性映射至 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span> 并截断。此处使用起初约定的相对阈值，编辑时对高斯分数取相对阈值，投影再以 0.5 截断。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>同一个自动区域</th>
+<th style="text-align:right">像素 AP</th>
+<th style="text-align:right">热图 mIoU</th>
+<th style="text-align:right">编辑投影 IoU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接反投影</td>
+<td style="text-align:right">94.00%</td>
+<td style="text-align:right">70.89%</td>
+<td style="text-align:right"><strong>70.83%</strong></td>
+</tr>
+<tr>
+<td>随机向量</td>
+<td style="text-align:right">2.33%</td>
+<td style="text-align:right">0.00%</td>
+<td style="text-align:right">0.00%</td>
+</tr>
+<tr>
+<td>像素紧致</td>
+<td style="text-align:right">87.38%</td>
+<td style="text-align:right">61.38%</td>
+<td style="text-align:right">59.37%</td>
+</tr>
+<tr>
+<td>像素紧致与对比</td>
+<td style="text-align:right">93.36%</td>
+<td style="text-align:right">51.24%</td>
+<td style="text-align:right">41.95%</td>
+</tr>
+<tr>
+<td>增加高斯级紧致与对比</td>
+<td style="text-align:right"><strong>94.82%</strong></td>
+<td style="text-align:right">64.86%</td>
+<td style="text-align:right">62.79%</td>
+</tr>
+</tbody>
+</table></div>
+<p>增加高斯级损失，编辑召回率从 42.49% 恢复到 64.18%，仍输给直接反投影。另一方面，YCB-V 54 个点击中有 15 个未被任何自动候选覆盖，按协议计空。改用 SAM 2.1 的正点交互模式，在三个输出中取模型置信度最高者，直接反投影的固定阈值编辑 IoU 就从 37.28% 升至 50.44%。因此接下来的学习方法必须和它共享同一个交互掩码。自动候选到交互掩码的提升应单独归于提示方式。</p>
+<p><a href="../results/stage3/old12/figurines/s0/pairs.csv">玩偶首轮逐对结果</a> · <a href="../results/stage3/old12/figurines/s0/refine_pairs.csv">追加实验</a> · <a href="../results/stage3/ycb6/ycbv_48/s0/refine_clicks.csv">夹具自动候选未覆盖记录</a></p>
+<h3 id="用一个点拟合当前物体的特征读出">用一个点拟合当前物体的特征读出</h3>
+<p>只用点击相机获得的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002C;</mo><mi>D</mi></mrow></math></span>。直接反投影基线 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>Q</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>N</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span>。对于身份向量，取 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">[</mo><msub><mi>e</mi><mi>i</mi></msub><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math></span>，将正证据 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>N</mi><mi>i</mi></msub></mrow></math></span>、负证据 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>N</mi><mi>i</mi></msub></mrow></math></span> 分别除以各自总量的平方根，再将两类合计权重归一为 1，得到 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow></math></span>。这比直接按像素贡献量拟合更重视小目标，同时保留部分前景与背景的规模差异。</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>&#x003B8;</mi><mo>&#x022C6;</mo></msup><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>min</mo><mi>&#x003B8;</mi></msub><msub><mo>&#x02211;</mo><mi>i</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B8;</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><mi>&#x003B8;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002B;</mo><mn>0.01</mn><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>&#x003B8;</mi><mrow><mn>1</mn><mi>:</mi><mn>16</mn></mrow></msub><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>单次提示只需求解一个 17 维线性系统，偏置在实现中加 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math></span> 的数值稳定项。令 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">&#x00028;</mo><msubsup><mi>x</mi><mi>i</mi><mo>&#x022A4;</mo></msubsup><msup><mi>&#x003B8;</mi><mo>&#x022C6;</mo></msup><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span>，训练期间未更新的高斯先验为零，最终得分为</p>
+<div class="math block">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>1</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+</div>
+<p>对 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span>，这等价于以 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span> 给观测加权，剩余权重给先验。例如 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>9</mn></mrow></math></span> 时先验占一成，<span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span> 时完全由先验决定。这里的常数 1 表示一个像素贡献量。换分辨率或高斯密度后需要重新检查它的适用性。该式也给出了明确的失败条件，点击相机看不到某枚高斯时，只要先验超过阈值，它仍会被加入选区。</p>
+<p><a href="../src/refine.py">单点 SAM 调用</a> · <a href="../src/condition.py">带权岭回归</a></p>
+<h2 id="6-同一掩码的传播实验">6　同一掩码的传播实验</h2>
+<h3 id="固定高斯和投影阈值均为-05">固定高斯和投影阈值均为 0.5</h3>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>数据与提示</th>
+<th style="text-align:right">每种子观测数</th>
+<th style="text-align:right">直接反投影</th>
+<th style="text-align:right">双层对比特征融合</th>
+<th style="text-align:right">配对增益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>玩偶 6 张</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">54.17%</td>
+<td style="text-align:right">56.87%</td>
+<td style="text-align:right">+2.70 点</td>
+</tr>
+<tr>
+<td>玩偶 12 张</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">62.73%</td>
+<td style="text-align:right">65.74%</td>
+<td style="text-align:right">+3.01 点</td>
+</tr>
+<tr>
+<td>YCB-V 首个提示相机</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right">52.33%</td>
+<td style="text-align:right">49.99%</td>
+<td style="text-align:right">−2.35 点</td>
+</tr>
+<tr>
+<td>YCB-V 其余五个提示相机</td>
+<td style="text-align:right">225</td>
+<td style="text-align:right">50.06%</td>
+<td style="text-align:right">53.19%</td>
+<td style="text-align:right">+3.13 点</td>
+</tr>
+<tr>
+<td>YCB-V 场景 48 全部提示</td>
+<td style="text-align:right">150</td>
+<td style="text-align:right">51.37%</td>
+<td style="text-align:right">52.36%</td>
+<td style="text-align:right">+0.98 点</td>
+</tr>
+<tr>
+<td>YCB-V 场景 49 全部提示</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">49.51%</td>
+<td style="text-align:right">52.96%</td>
+<td style="text-align:right">+3.45 点</td>
+</tr>
+<tr>
+<td><strong>YCB-V 全部提示，场景等权</strong></td>
+<td style="text-align:right"><strong>270</strong></td>
+<td style="text-align:right"><strong>50.44%</strong></td>
+<td style="text-align:right"><strong>52.66%</strong></td>
+<td style="text-align:right"><strong>+2.22 点</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>首批 9 个提示的早期结果参与了方法设计。随后固定传播规则，在其余 45 个提示上复验。两组使用同一批场景和留出帧。按场景分组和按提示分组是同一批观测的两种展开，不可重复相加。</p>
+<p>三个实例种子的配对增益为 +2.08、+2.40、+2.17 点，样本标准差约 0.16 点。另按每个提示独立汇总其 5 张留出图和 3 个种子，共 37 个提示改善、17 个退步，提示等权增益中位数 +1.31 点。这个中位数描述不同点击的波动，不代替主表的场景等权均值。</p>
+<p><strong>还有两项负结果。</strong> 玩偶 6 张和 12 张的连续像素 AP 分别从 84.32% 降至 73.68%、从 87.47% 降至 78.59%。12 张时仅像素对比的固定编辑 IoU 为 66.20%，略高于双层模型的 65.74%。因此新的训练和读出方式有条件地改善了硬选择，不能声称全面改善了连续排序，也不能声称高斯级损失对每个场景都有效。</p>
+<p><a href="../results/stage3/paired.csv">逐项配对</a> · <a href="../results/stage3/by_seed.csv">分种子记录</a> · <a href="../results/stage3/by_object.csv">逐物体统计</a> · <a href="../results/stage3/summary.csv">完整指标表</a></p>
+<h3 id="哪一项带来收益">哪一项带来收益</h3>
+<p>下表只用 YCB-V 48 和 49 的 54 个提示，固定交互掩码和几何。除表中单独标明的两种单独证据外，特征方法使用同一带权读出和融合规则。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align:right">编辑投影 IoU</th>
+<th style="text-align:right">编辑精确率</th>
+<th style="text-align:right">编辑召回率</th>
+<th style="text-align:right">像素 AP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接反投影</td>
+<td style="text-align:right">50.44%</td>
+<td style="text-align:right">71.54%</td>
+<td style="text-align:right">63.03%</td>
+<td style="text-align:right">70.91%</td>
+</tr>
+<tr>
+<td>只用 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></td>
+<td style="text-align:right">49.13%</td>
+<td style="text-align:right">80.95%</td>
+<td style="text-align:right">55.85%</td>
+<td style="text-align:right"><strong>74.27%</strong></td>
+</tr>
+<tr>
+<td>随机特征</td>
+<td style="text-align:right">50.42%</td>
+<td style="text-align:right">80.32%</td>
+<td style="text-align:right">57.81%</td>
+<td style="text-align:right">66.76%</td>
+</tr>
+<tr>
+<td>仅像素紧致</td>
+<td style="text-align:right">51.99%</td>
+<td style="text-align:right">76.22%</td>
+<td style="text-align:right">62.73%</td>
+<td style="text-align:right">71.07%</td>
+</tr>
+<tr>
+<td>像素紧致与对比</td>
+<td style="text-align:right">52.40%</td>
+<td style="text-align:right">76.89%</td>
+<td style="text-align:right">62.67%</td>
+<td style="text-align:right">71.10%</td>
+</tr>
+<tr>
+<td>两层紧致</td>
+<td style="text-align:right">52.00%</td>
+<td style="text-align:right">75.21%</td>
+<td style="text-align:right">63.43%</td>
+<td style="text-align:right">71.42%</td>
+</tr>
+<tr>
+<td><strong>两层紧致与对比</strong></td>
+<td style="text-align:right"><strong>52.66%</strong></td>
+<td style="text-align:right"><strong>77.13%</strong></td>
+<td style="text-align:right"><strong>62.71%</strong></td>
+<td style="text-align:right"><strong>71.11%</strong></td>
+</tr>
+<tr>
+<td>只用双层模型先验 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math></span></td>
+<td style="text-align:right">48.19%</td>
+<td style="text-align:right">70.32%</td>
+<td style="text-align:right">64.24%</td>
+<td style="text-align:right">69.31%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>只抑制弱观测</strong>带来最高 AP 和精确率，却损失约 7.18 点召回。直接减少选区不足以提高主指标。</li>
+<li><strong>随机特征</strong>也会改变分数和阈值下的精确率，IoU 基本持平。学习后的特征提供了额外信息。</li>
+<li><strong>固定双层监督</strong>，加入对比项提升约 0.66 点。<strong>固定对比损失</strong>，增加高斯监督提升约 0.26 点。这些是各自对照下的边际变化，不能将 2.22 点全归给某一个损失。</li>
+<li><strong>只用先验</strong>降至 48.19%。保留点击视角的直接观测很重要。</li>
+<li><strong>固定每次编辑的高斯数</strong>，按新模型的分数取与直接基线一样多的高斯，投影 IoU 为 52.96%，比直接基线高 2.52 点，该方向无截断同分。自然阈值下平均数量从 2,778 降至 2,334。收益无法只靠少选解释。反向交换预算存在约 22.64% 的边界同分。高斯的尺度和可见贡献各异，等高斯数与等屏幕面积是两项不同的控制实验。</li>
+</ul>
+<p><a href="../results/stage3/budget.csv">固定数量实验</a> · <a href="../src/edit_budget.py">数量控制实现</a></p>
+<h3 id="自动文本分支单独评测">自动文本分支单独评测</h3>
+<p>固定几何及实例种子 0。将学习后的有效高斯向量做 96 簇球面聚类，按多视角可见性求簇内平均查询响应，与 soft3 原分数各占一半。采用相同的相对阈值。下表每格依次给出 soft3 和增加实例聚类后的分数。</p>
+<div class="sheet" tabindex="0" role="region" aria-label="数据表格"><table>
+<thead>
+<tr>
+<th>数据与训练图</th>
+<th style="text-align:right">热图 mIoU</th>
+<th style="text-align:right">像素 AP</th>
+<th style="text-align:right">相对高斯阈值的编辑投影 IoU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LERF 原 6 张</td>
+<td style="text-align:right">30.09% → 31.35%</td>
+<td style="text-align:right">45.14% → 45.93%</td>
+<td style="text-align:right">27.34% → 29.02%</td>
+</tr>
+<tr>
+<td>LERF 原 12 张</td>
+<td style="text-align:right">38.39% → 38.03%</td>
+<td style="text-align:right">51.87% → 51.46%</td>
+<td style="text-align:right">36.28% → 37.85%</td>
+</tr>
+<tr>
+<td>LERF 换 12 张</td>
+<td style="text-align:right">38.42% → 40.59%</td>
+<td style="text-align:right">54.44% → 53.75%</td>
+<td style="text-align:right">34.82% → 37.71%</td>
+</tr>
+<tr>
+<td>YCB-V 6 张</td>
+<td style="text-align:right">41.94% → 42.69%</td>
+<td style="text-align:right">54.00% → 53.61%</td>
+<td style="text-align:right">39.88% → 41.19%</td>
+</tr>
+</tbody>
+</table></div>
+<p>编辑投影有增益，但检索和连续排序缺少稳定改善。LERF 原 12 张中，14 个共同标注的有向邻物图词对，热图掩码对邻物独占区域的覆盖率由 30.52% 升至 34.83%。固定基线预测像素数后为 30.08%。系统因此保留 soft3 自动检索，用户可检查高亮并用一个点确认。此处原 12 张的 38.39% 仅为种子 0，第二阶段的 38.31% 为三种训练顺序平均。</p>
+<p><a href="../results/stage3/summary.csv">文本与点击结果</a> · <a href="../results/stage3/neighbors.csv">同类邻物统计</a> · <a href="../src/distractors.py">独占区域和同分处理</a></p>
+<h2 id="7-第四阶段的入口墙面为什么会被改色">7　第四阶段的入口，墙面为什么会被改色</h2>
+<p>YCB-V 的 9 个目标中有 7 个提高，糖盒和杯子分别提高 7.02 和 4.52 点。两把夹具分别降低 1.91 和 0.69 点。下面两例都来自场景 48、实例种子 0、留出帧 1724，按结果事后挑选。左图为训练图及点击，中图为直接反投影，右图为特征融合。绿色标正确选择，红色标误选，蓝色标漏选。</p>
+<p><strong>杯子，点击相机 1，55.63% → 71.00%。</strong> 背景误选缩小，杯柄仍有遗漏。</p>
+<figure><img src="../results/stage3/cases/mug.jpg" alt="杯子的直接反投影和特征融合结果" /><figcaption>杯子的直接反投影和特征融合结果</figcaption></figure>
+<p><strong>横放的夹具，点击相机 0，47.40% → 24.02%。</strong> 融合后墙面出现大片红色。画面里的另一把夹具没有大范围染色。</p>
+<figure><img src="../results/stage3/cases/clamp.jpg" alt="夹具与背景墙面的错误传播" /><figcaption>夹具与背景墙面的错误传播</figcaption></figure>
+<p>两把夹具在原相对阈值热图诊断下，对另一把夹具独占区域的覆盖率都低于 0.01%。这个指标的分母仅包含邻物独占像素，无法衡量墙面。两张图也不足以确定错误源。更有针对性的后续实验是固定点击、SAM 掩码、几何和特征，追踪融合新增与删除的高斯在留出图上的贡献，再检验能否约束低可见度区域的先验扩张，同时守住目标召回率。</p>
+<p><a href="../src/stage3_cases.py">案例重绘</a> · <a href="../results/stage3/cases/dataset_info.md">图像来源与许可</a></p>
+<h2 id="8-工程代价与复核路径">8　工程代价与复核路径</h2>
+<ul>
+<li><strong>实例训练。</strong> 第三阶段汇总 92 次参数优化。双层对比 23 次的预处理、300 步优化和训练循环 PyTorch 峰值分配中位数分别为 1.37 秒、2.17 秒、95.67 MiB。统计不包含 VGGT、SAM、CLIP、几何训练或浏览器，不能作为整个系统的显存需求。</li>
+<li><strong>文本推理。</strong> 固定几何时，区域对应的 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002C;</mo><mi>D</mi></mrow></math></span> 与具体查询无关，可预先计算。六视角玩偶缓存构建耗时 0.58 秒，新增 57.68 MiB。单张 L40、常驻文本模型、10 个短语各两次配对测量，P50 从 209.51 降至 31.57 ms，P95 从 211.22 降至 31.71 ms。新路径同时去除了不需要的其他融合分支，时间差包含两项改动。包含文本编码、融合和序列化，不含网络与浏览器。最大分数差 <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.58</mn><mi>&#x000D7;</mi><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math></span>，20 次二值选择变化为零。</li>
+<li><strong>照片到三维编辑。</strong> 六张玩偶 JPG 经 VGGT、3DGS、区域提取和实例训练，导出带位置、协方差、颜色、透明度、身份特征和预置文本得分的 WebGL 场景。原运行和独立重建的训练 PSNR 分别为 32.95、32.99 dB。离线可旋转、切换视角、预置检索、快速点选、改色、隐藏、撤销。任意短语与单点 SAM 精细选择依赖在线服务。纯点特征快速预览在 YCB-V 的固定编辑 IoU 为 37.72%，不能用在线精细点选的 52.66% 代替。</li>
+<li><strong>可复核范围。</strong> 已部署服务器保留基础模型与中间检查点。本地可核对统计和案例，完整训练需 GPU 环境。第三方 SparseLGS 的默认抽帧与当前标注没有交集，仅做了代码及切分核查。报告中的对照来自项目自身的受控实现，不能据此声称超过已有论文。</li>
+</ul>
+<p><a href="../results/stage3/training.csv">训练明细</a> · <a href="../results/stage3/editor/toys6/latency.json">20 次配对计时</a> · <a href="../logs/stage3/toys6.log">首次建模日志</a> · <a href="../logs/stage3/rebuild.log">重建复验</a> · <a href="../logs/stage3/browser.log">浏览器测试</a> · <a href="../logs/stage3/online.log">在线联调</a> · <a href="stage2-baseline.md">SparseLGS 核查</a></p>
+<p>在项目根目录执行下列命令可用已有记录重算第二、三阶段汇总。脚本会重写对应的汇总表。</p>
+<pre><code class="language-bash">python3 src/subset_report.py
+python3 src/stage2_report.py
+python3 src/stage3_report.py
+</code></pre>
+<p>只读核对第三阶段最重要的配对结果时，可直接从逐条记录重算，不依赖 GPU 或第三方包。</p>
+<pre><code class="language-python">import csv
+from collections import defaultdict
+from statistics import mean, median, stdev
+
+scenes = defaultdict(list)
+clicks = defaultdict(list)
+with open(&quot;results/stage3/paired.csv&quot;, newline=&quot;&quot;) as f:
+    for row in csv.DictReader(f):
+        if row[&quot;setting&quot;] != &quot;ycb6&quot;:
+            continue
+        delta = float(row[&quot;dual&quot;]) - float(row[&quot;direct&quot;])
+        scenes[row[&quot;seed&quot;], row[&quot;scene&quot;]].append(delta)
+        clicks[row[&quot;scene&quot;], row[&quot;query&quot;], row[&quot;source&quot;]].append(delta)
+
+assert len(scenes) == 6 and len(clicks) == 54
+assert all(len(v) == 15 for v in clicks.values())
+gains = [mean(mean(scenes[str(seed), scene]) for scene in (&quot;ycbv_48&quot;, &quot;ycbv_49&quot;))
+         for seed in range(3)]
+per_click = [mean(v) for v in clicks.values()]
+print(&quot;三个种子增益，百分点&quot;, [round(100 * x, 2) for x in gains])
+print(&quot;平均增益与种子标准差，百分点&quot;, 100 * mean(gains), 100 * stdev(gains))
+print(&quot;正增益提示数与增益中位数，百分点&quot;, sum(x &gt; 0 for x in per_click), 100 * median(per_click))
+</code></pre>
+<p>完整部署与前两阶段复现实验见<a href="../README.md">项目入口</a>，第三阶段从已有几何和区域缓存启动<a href="../scripts/stage3.sh">训练批处理</a>，个人照片从<a href="import_views.md">图像导入指南</a>开始。保留既有实验时请为重跑使用独立目录。</p>
+</article>
+    <footer><a href="#top">返回开头 ↑</a><a href="stage1-3-review.md">查看 Markdown 原文</a></footer>
+  </main>
+</div>
+<script>
+const sections=[...document.querySelectorAll('article h2')];
+const links=[...document.querySelectorAll('aside nav a')];
+const progress=document.querySelector('.progress');
+let active=-1;
+function update(){
+  const bottom=document.documentElement.scrollHeight-innerHeight;
+  progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(bottom,1))+')';
+  let index=sections.findLastIndex(h=>h.getBoundingClientRect().top<=118);
+  if(scrollY>=bottom-1) index=sections.length-1;
+  if(index===active) return;
+  links[active]?.removeAttribute('aria-current');
+  active=index;
+  const current=links[active];
+  if(!current) return;
+  current.setAttribute('aria-current','location');
+  const nav=current.parentElement, y=current.offsetTop;
+  if(y<nav.scrollTop||y+current.offsetHeight>nav.scrollTop+nav.clientHeight)
+    nav.scrollTop=y-nav.clientHeight/3;
+}
+document.querySelectorAll('.compact a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelector('.compact').open=false;
+}));
+window.addEventListener('scroll',update,{passive:true});
+window.addEventListener('resize',update);
+window.addEventListener('load',update);
+window.addEventListener('beforeprint',()=>{
+  for(const formula of document.querySelectorAll('.math.block math')){
+    formula.style.removeProperty('--fit');
+    const available=formula.parentElement.clientWidth-30;
+    formula.style.setProperty('--fit',Math.min(1,available/formula.scrollWidth));
+  }
+});
+update();
+</script>
+</body></html>

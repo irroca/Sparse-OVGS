@@ -1,0 +1,47 @@
+{
+  "scope": "Post-hoc 2D test RGB only. Oracle selection uses test labels.",
+  "ranking": "Descending raw CLIP cosine, stable ties. IoU ties use smallest 1-based rank. No proposals means zero IoU and blank ranks. Margin requires two proposals.",
+  "by_scene": {
+    "teatime": {
+      "pairs": 59,
+      "top1": 0.6773374487079793,
+      "oracle_top3": 0.7268027425437995,
+      "oracle_top5": 0.786645359349356,
+      "oracle_all": 0.857499476588992
+    },
+    "ramen": {
+      "pairs": 71,
+      "top1": 0.35532434231223514,
+      "oracle_top3": 0.4818155515333295,
+      "oracle_top5": 0.5225085931682499,
+      "oracle_all": 0.5691896007603254
+    },
+    "figurines": {
+      "pairs": 56,
+      "top1": 0.5583895672520962,
+      "oracle_top3": 0.6736092956599139,
+      "oracle_top5": 0.6956729976839334,
+      "oracle_all": 0.7580471224112786
+    },
+    "waldo_kitchen": {
+      "pairs": 22,
+      "top1": 0.3806275879698445,
+      "oracle_top3": 0.516752232451843,
+      "oracle_top5": 0.55022991606703,
+      "oracle_all": 0.600249013020702
+    }
+  },
+  "pooled": {
+    "pairs": 208,
+    "top1": 0.5040123099970839,
+    "oracle_top3": 0.6066391136531071,
+    "oracle_top5": 0.6469852516362148,
+    "oracle_all": 0.7051011918952916
+  },
+  "scene_macro": {
+    "top1": 0.4929197365605388,
+    "oracle_top3": 0.5997449555472215,
+    "oracle_top5": 0.6387642165671423,
+    "oracle_all": 0.6962463031953244
+  }
+}

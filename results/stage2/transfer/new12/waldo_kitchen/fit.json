@@ -1,0 +1,65 @@
+{
+  "scene": "waldo_kitchen",
+  "geometry": "outputs/stage2/new12/waldo_kitchen/vggt12.npz",
+  "seed": 0,
+  "views": 12,
+  "ids": [
+    0,
+    76,
+    127,
+    30,
+    108,
+    161,
+    26,
+    42,
+    82,
+    123,
+    154,
+    174
+  ],
+  "n_points": 60000,
+  "median_spacing": 0.04347939397915439,
+  "steps": 1200,
+  "depth_weight": 0.0,
+  "fit_s": 13.460020349826664,
+  "trace": [
+    {
+      "step": 1,
+      "frame": 26,
+      "loss": 0.32794198393821716,
+      "sample_psnr": 9.329360008239746
+    },
+    {
+      "step": 250,
+      "frame": 174,
+      "loss": 0.04712893068790436,
+      "sample_psnr": 27.302141189575195
+    },
+    {
+      "step": 500,
+      "frame": 30,
+      "loss": 0.036998577415943146,
+      "sample_psnr": 27.327411651611328
+    },
+    {
+      "step": 750,
+      "frame": 0,
+      "loss": 0.04144925996661186,
+      "sample_psnr": 25.978229522705078
+    },
+    {
+      "step": 1000,
+      "frame": 0,
+      "loss": 0.03789306432008743,
+      "sample_psnr": 26.49869728088379
+    },
+    {
+      "step": 1200,
+      "frame": 82,
+      "loss": 0.022059448063373566,
+      "sample_psnr": 33.56793212890625
+    }
+  ],
+  "train_psnr": 32.38564364115397,
+  "peak_allocated_gib": 0.1235804557800293
+}

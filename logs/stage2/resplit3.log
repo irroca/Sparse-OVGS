@@ -1,0 +1,24 @@
+{'scene': 'teatime', 'width': 504, 'height': 372, 'registered': 177, 'train': ['frame_00005.png', 'frame_00067.png', 'frame_00132.png', 'frame_00036.png', 'frame_00099.png', 'frame_00158.png', 'frame_00032.png', 'frame_00050.png', 'frame_00078.png', 'frame_00118.png', 'frame_00150.png', 'frame_00169.png'], 'test': ['frame_00002.png', 'frame_00025.png', 'frame_00043.png', 'frame_00107.png', 'frame_00129.png', 'frame_00140.png'], 'camera_source': 'provided full-sequence COLMAP calibration only', 'guard': 2, 'seed': 20261213, 'original_train': ['frame_00011.png', 'frame_00070.png', 'frame_00124.png', 'frame_00040.png', 'frame_00095.png', 'frame_00162.png', 'frame_00028.png', 'frame_00058.png', 'frame_00082.png', 'frame_00112.png', 'frame_00147.png', 'frame_00174.png']}
+{"center_rmse": 0.0788747735824433, "center_rmse_over_median_baseline": 0.017261967455216052, "drop_quantile": 0.2, "elapsed_s": 16.893631509970874, "median_angle_deg": 0.7405428660596105, "median_relative_baseline_error": 0.009603221243299931, "median_relative_focal_error": 0.01264721155166626, "offload": false, "peak_allocated_gib": 6.773574352264404, "points": 60000, "predicted": false, "scale": 7.351546110906186, "seed": 0, "views": 12}
+{'step': 1, 'frame': 31, 'loss': 0.21678149700164795, 'sample_psnr': 14.486181259155273}
+{'step': 250, 'frame': 165, 'loss': 0.09072738885879517, 'sample_psnr': 22.283000946044922}
+{'step': 500, 'frame': 35, 'loss': 0.048600949347019196, 'sample_psnr': 27.879581451416016}
+{'step': 750, 'frame': 4, 'loss': 0.0511014461517334, 'sample_psnr': 26.25913429260254}
+{'step': 1000, 'frame': 4, 'loss': 0.046784304082393646, 'sample_psnr': 26.836721420288086}
+{'step': 1200, 'frame': 77, 'loss': 0.022151049226522446, 'sample_psnr': 34.3282356262207}
+train PSNR 30.519604682922363 elapsed 12.904934689868242
+frame_00005.png -> outputs/stage2/new12/teatime/regions/4.npz (46 regions)
+frame_00067.png -> outputs/stage2/new12/teatime/regions/66.npz (17 regions)
+frame_00132.png -> outputs/stage2/new12/teatime/regions/131.npz (32 regions)
+frame_00036.png -> outputs/stage2/new12/teatime/regions/35.npz (33 regions)
+frame_00099.png -> outputs/stage2/new12/teatime/regions/98.npz (20 regions)
+frame_00158.png -> outputs/stage2/new12/teatime/regions/154.npz (39 regions)
+frame_00032.png -> outputs/stage2/new12/teatime/regions/31.npz (47 regions)
+frame_00050.png -> outputs/stage2/new12/teatime/regions/49.npz (25 regions)
+frame_00078.png -> outputs/stage2/new12/teatime/regions/77.npz (12 regions)
+frame_00118.png -> outputs/stage2/new12/teatime/regions/117.npz (34 regions)
+frame_00150.png -> outputs/stage2/new12/teatime/regions/148.npz (38 regions)
+frame_00169.png -> outputs/stage2/new12/teatime/regions/165.npz (57 regions)
+ready teatime
+{'scene': 'figurines', 'width': 504, 'height': 372, 'registered': 299, 'train': ['frame_00002.png', 'frame_00121.png', 'frame_00213.png', 'frame_00059.png', 'frame_00174.png', 'frame_00257.png', 'frame_00050.png', 'frame_00078.png', 'frame_00134.png', 'frame_00205.png', 'frame_00238.png', 'frame_00277.png'], 'test': ['frame_00041.png', 'frame_00105.png', 'frame_00152.png', 'frame_00195.png'], 'camera_source': 'provided full-sequence COLMAP calibration only', 'guard': 2, 'seed': 20261213, 'original_train': ['frame_00012.png', 'frame_00115.png', 'frame_00218.png', 'frame_00064.png', 'frame_00167.png', 'frame_00265.png', 'frame_00035.png', 'frame_00087.png', 'frame_00138.png', 'frame_00190.png', 'frame_00241.png', 'frame_00288.png']}
+Only 5941 MiB free on device 3

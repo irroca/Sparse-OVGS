@@ -1,0 +1,6 @@
+query,frame,x,y,hits,chosen,area,quality
+master chef can,1,300,223,0,-1,0,0.0
+tuna fish can,1,255,275,1,1,4302,0.9243775606155396
+mug,1,316,102,1,5,6611,0.854741096496582
+large clamp,1,347,210,0,-1,0,0.0
+extra large clamp,1,159,291,0,-1,0,0.0

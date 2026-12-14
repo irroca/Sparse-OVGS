@@ -1,0 +1,14 @@
+{
+  "pairs": 208,
+  "queries": 67,
+  "improved": 109,
+  "tied": 57,
+  "declined": 42,
+  "shuffled": 0.3126253309059544,
+  "matched": 0.3340203629256483,
+  "query_macro": {
+    "confidence": 0.29959849587842796,
+    "joint": 0.3374184112106126,
+    "delta": 0.03781991533218464
+  }
+}

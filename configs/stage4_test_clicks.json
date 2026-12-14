@@ -1,0 +1,210 @@
+{
+  "ycbv_52": {
+    "0": {
+      "mustard bottle": [
+        0,
+        312,
+        269
+      ],
+      "tuna fish can": [
+        0,
+        218,
+        299
+      ],
+      "pitcher base": [
+        0,
+        257,
+        167
+      ]
+    },
+    "1": {
+      "mustard bottle": [
+        1,
+        304,
+        201
+      ],
+      "tuna fish can": [
+        1,
+        218,
+        296
+      ],
+      "pitcher base": [
+        1,
+        189,
+        123
+      ]
+    },
+    "2": {
+      "mustard bottle": [
+        2,
+        274,
+        193
+      ],
+      "tuna fish can": [
+        2,
+        169,
+        279
+      ],
+      "pitcher base": [
+        2,
+        175,
+        108
+      ]
+    },
+    "3": {
+      "mustard bottle": [
+        3,
+        234,
+        224
+      ],
+      "tuna fish can": [
+        3,
+        140,
+        291
+      ],
+      "pitcher base": [
+        3,
+        155,
+        135
+      ]
+    },
+    "4": {
+      "mustard bottle": [
+        4,
+        229,
+        186
+      ],
+      "tuna fish can": [
+        4,
+        140,
+        273
+      ],
+      "pitcher base": [
+        4,
+        123,
+        109
+      ]
+    },
+    "5": {
+      "mustard bottle": [
+        5,
+        235,
+        282
+      ],
+      "tuna fish can": [
+        5,
+        141,
+        321
+      ],
+      "pitcher base": [
+        5,
+        189,
+        161
+      ]
+    }
+  },
+  "ycbv_53": {
+    "0": {
+      "tomato soup can": [
+        0,
+        220,
+        243
+      ],
+      "potted meat can": [
+        0,
+        222,
+        177
+      ],
+      "bowl": [
+        0,
+        379,
+        230
+      ]
+    },
+    "1": {
+      "tomato soup can": [
+        1,
+        203,
+        224
+      ],
+      "potted meat can": [
+        1,
+        104,
+        229
+      ],
+      "bowl": [
+        1,
+        278,
+        215
+      ]
+    },
+    "2": {
+      "tomato soup can": [
+        2,
+        142,
+        218
+      ],
+      "potted meat can": [
+        2,
+        75,
+        188
+      ],
+      "bowl": [
+        2,
+        247,
+        194
+      ]
+    },
+    "3": {
+      "tomato soup can": [
+        3,
+        167,
+        252
+      ],
+      "potted meat can": [
+        3,
+        120,
+        208
+      ],
+      "bowl": [
+        3,
+        293,
+        240
+      ]
+    },
+    "4": {
+      "tomato soup can": [
+        4,
+        196,
+        219
+      ],
+      "potted meat can": [
+        4,
+        123,
+        202
+      ],
+      "bowl": [
+        4,
+        274,
+        200
+      ]
+    },
+    "5": {
+      "tomato soup can": [
+        5,
+        157,
+        259
+      ],
+      "potted meat can": [
+        5,
+        167,
+        200
+      ],
+      "bowl": [
+        5,
+        313,
+        257
+      ]
+    }
+  }
+}

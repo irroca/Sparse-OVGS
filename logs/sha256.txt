@@ -1,0 +1,4 @@
+0cb250fce178e4e132faf56c9de00e058094ae36cf8d2b6deac0558b5e59374d  data/lerf_ovs.zip
+7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69  weights/sam2.1_hiera_tiny.pt
+ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0  weights/clip/pytorch_model.bin
+d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0  weights/vggt.pt

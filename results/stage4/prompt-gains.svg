@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 422" width="945" height="422">
+<rect width="945" height="422" fill="#f6f9f8" rx="14"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="18" fill="#19353a">
+<text x="24" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#19353a">每次单击的编辑投影 IoU 变化</text>
+<text x="915" y="36" text-anchor="end" font-size="16" font-weight="500" fill="#516969">完整方法 − 第三阶段模型　/　百分点</text>
+<text x="24" y="81" text-anchor="start" font-size="16" font-weight="500" fill="#19353a">场景与目标</text>
+<text x="231" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 0</text>
+<text x="330" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 1</text>
+<text x="429" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 2</text>
+<text x="528" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 3</text>
+<text x="627" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 4</text>
+<text x="726" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">相机 5</text>
+<text x="850" y="81" text-anchor="middle" font-size="16" font-weight="500" fill="#19353a">六次均值</text>
+<text x="24" y="122" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">52</text>
+<text x="62" y="122" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">芥末瓶</text>
+<rect x="184" y="95" width="94" height="41" fill="#42908a" rx="5"/>
+<text x="231" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+5.33</text>
+<rect x="283" y="95" width="94" height="41" fill="#daeee9" rx="5"/>
+<text x="330" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.09</text>
+<rect x="382" y="95" width="94" height="41" fill="#e1f2ed" rx="5"/>
+<text x="429" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.02</text>
+<rect x="481" y="95" width="94" height="41" fill="#78b1ac" rx="5"/>
+<text x="528" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+2.88</text>
+<rect x="580" y="95" width="94" height="41" fill="#ffdecc" rx="5"/>
+<text x="627" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">-0.01</text>
+<rect x="679" y="95" width="94" height="41" fill="#44918b" rx="5"/>
+<text x="726" y="122" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+5.24</text>
+<text x="850" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+2.26</text>
+<text x="24" y="168" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">52</text>
+<text x="62" y="168" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">金枪鱼罐头</text>
+<rect x="184" y="141" width="94" height="41" fill="#5ca09a" rx="5"/>
+<text x="231" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+4.09</text>
+<rect x="283" y="141" width="94" height="41" fill="#5fa29c" rx="5"/>
+<text x="330" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+3.97</text>
+<rect x="382" y="141" width="94" height="41" fill="#529994" rx="5"/>
+<text x="429" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+4.58</text>
+<rect x="481" y="141" width="94" height="41" fill="#006761" rx="5"/>
+<text x="528" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+11.18</text>
+<rect x="580" y="141" width="94" height="41" fill="#207b75" rx="5"/>
+<text x="627" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+7.14</text>
+<rect x="679" y="141" width="94" height="41" fill="#006761" rx="5"/>
+<text x="726" y="168" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+8.97</text>
+<text x="850" y="168" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+6.66</text>
+<text x="24" y="214" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">52</text>
+<text x="62" y="214" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">水壶</text>
+<rect x="184" y="187" width="94" height="41" fill="#b6d8d2" rx="5"/>
+<text x="231" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.80</text>
+<rect x="283" y="187" width="94" height="41" fill="#aed2cd" rx="5"/>
+<text x="330" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+1.03</text>
+<rect x="382" y="187" width="94" height="41" fill="#b5d7d2" rx="5"/>
+<text x="429" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.83</text>
+<rect x="481" y="187" width="94" height="41" fill="#c3dfda" rx="5"/>
+<text x="528" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.50</text>
+<rect x="580" y="187" width="94" height="41" fill="#c2dfda" rx="5"/>
+<text x="627" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.51</text>
+<rect x="679" y="187" width="94" height="41" fill="#348781" rx="5"/>
+<text x="726" y="214" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+6.09</text>
+<text x="850" y="214" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+1.63</text>
+<text x="24" y="271" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">53</text>
+<text x="62" y="271" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">番茄汤罐</text>
+<rect x="184" y="244" width="94" height="41" fill="#006761" rx="5"/>
+<text x="231" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+9.04</text>
+<rect x="283" y="244" width="94" height="41" fill="#519993" rx="5"/>
+<text x="330" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+4.61</text>
+<rect x="382" y="244" width="94" height="41" fill="#74afa9" rx="5"/>
+<text x="429" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+3.05</text>
+<rect x="481" y="244" width="94" height="41" fill="#63a49e" rx="5"/>
+<text x="528" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+3.79</text>
+<rect x="580" y="244" width="94" height="41" fill="#95c3bd" rx="5"/>
+<text x="627" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+1.82</text>
+<rect x="679" y="244" width="94" height="41" fill="#a1cac5" rx="5"/>
+<text x="726" y="271" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+1.41</text>
+<text x="850" y="271" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+3.95</text>
+<text x="24" y="317" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">53</text>
+<text x="62" y="317" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">午餐肉罐头</text>
+<rect x="184" y="290" width="94" height="41" fill="#378983" rx="5"/>
+<text x="231" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+5.91</text>
+<rect x="283" y="290" width="94" height="41" fill="#d9ede8" rx="5"/>
+<text x="330" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.11</text>
+<rect x="382" y="290" width="94" height="41" fill="#17756f" rx="5"/>
+<text x="429" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+7.68</text>
+<rect x="481" y="290" width="94" height="41" fill="#529994" rx="5"/>
+<text x="528" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+4.59</text>
+<rect x="580" y="290" width="94" height="41" fill="#10716b" rx="5"/>
+<text x="627" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+8.05</text>
+<rect x="679" y="290" width="94" height="41" fill="#11726c" rx="5"/>
+<text x="726" y="317" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+7.98</text>
+<text x="850" y="317" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+5.72</text>
+<text x="24" y="363" text-anchor="start" font-size="16" font-weight="600" fill="#637c7a">53</text>
+<text x="62" y="363" text-anchor="start" font-size="18" font-weight="500" fill="#19353a">碗</text>
+<rect x="184" y="336" width="94" height="41" fill="#88bbb5" rx="5"/>
+<text x="231" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+2.28</text>
+<rect x="283" y="336" width="94" height="41" fill="#47938d" rx="5"/>
+<text x="330" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">+5.12</text>
+<rect x="382" y="336" width="94" height="41" fill="#b9d9d4" rx="5"/>
+<text x="429" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+0.73</text>
+<rect x="481" y="336" width="94" height="41" fill="#aed3cd" rx="5"/>
+<text x="528" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+1.02</text>
+<rect x="580" y="336" width="94" height="41" fill="#e1e7e8" rx="5"/>
+<text x="627" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">0.00</text>
+<rect x="679" y="336" width="94" height="41" fill="#89bcb6" rx="5"/>
+<text x="726" y="363" text-anchor="middle" font-size="17" font-weight="600" fill="#19353a">+2.24</text>
+<text x="850" y="363" text-anchor="middle" font-size="18" font-weight="700" fill="#19353a">+1.90</text>
+<text x="24" y="406" text-anchor="start" font-size="15" font-weight="500" fill="#496265">每格平均 5 张留出图和 3 个实例训练种子。绿色越深，提升越大。橙色表示退步，灰色表示持平。</text>
+</g>
+</svg>

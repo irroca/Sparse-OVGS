@@ -1,0 +1,21 @@
+queries ready 4.419941125903279
+waldo_kitchen old6 text soft3 22 21.15 9.73 6.24
+waldo_kitchen old6 text joint 22 15.79 5.74 5.83
+waldo_kitchen old6 text soft_geo 22 21.02 9.8 6.19
+waldo_kitchen old6 text random 22 20.45 8.92 6.73
+waldo_kitchen old6 text pull 22 20.8 10.27 7.35
+waldo_kitchen old6 text contrast 22 20.42 9.22 7.11
+queries ready 1.1338751600123942
+waldo_kitchen old12 text soft3 22 31.82 19.47 15.03
+waldo_kitchen old12 text joint 22 29.18 13.17 12.48
+waldo_kitchen old12 text soft_geo 22 30.65 18.4 12.57
+waldo_kitchen old12 text random 22 31.41 17.97 15.62
+waldo_kitchen old12 text pull 22 29.97 18.2 17.93
+waldo_kitchen old12 text contrast 22 29.8 18.34 17.6
+queries ready 1.1085732337087393
+waldo_kitchen new12 text soft3 22 33.19 16.31 12.29
+waldo_kitchen new12 text joint 22 34.16 14.85 11.64
+waldo_kitchen new12 text soft_geo 22 33.45 15.98 12.73
+waldo_kitchen new12 text random 22 32.22 14.56 12.71
+waldo_kitchen new12 text pull 22 31.88 15.24 12.77
+waldo_kitchen new12 text contrast 22 32.44 14.93 9.96

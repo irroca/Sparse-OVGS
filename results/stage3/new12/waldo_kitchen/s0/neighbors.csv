@@ -1,0 +1,13 @@
+channel,method,frame,query,neighbor,edit_bleed,area,base_area,area_tie,target_pixels,neighbor_pixels,target_recall,neighbor_coverage,equal_target_recall,equal_neighbor_coverage
+text,soft3,frame_00140.png,dark cup,frog cup,0.0,234,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,soft3,frame_00140.png,frog cup,dark cup,0.0,427,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,joint,frame_00140.png,dark cup,frog cup,0.0,0,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,joint,frame_00140.png,frog cup,dark cup,0.0,0,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,soft_geo,frame_00140.png,dark cup,frog cup,0.0,0,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,soft_geo,frame_00140.png,frog cup,dark cup,0.0,115,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,random,frame_00140.png,dark cup,frog cup,0.0,0,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,random,frame_00140.png,frog cup,dark cup,0.0,0,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,pull,frame_00140.png,dark cup,frog cup,0.0,131,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,pull,frame_00140.png,frog cup,dark cup,0.0,377,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,contrast,frame_00140.png,dark cup,frog cup,0.0,104,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,contrast,frame_00140.png,frog cup,dark cup,0.0,324,427,0,6939,7871,0.0,0.0,0.0,0.0

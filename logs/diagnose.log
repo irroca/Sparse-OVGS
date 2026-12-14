@@ -1,0 +1,4 @@
+teatime {'pairs': 59, 'best': 0.857499476588992, 'top1': 0.6773374487079793, 'concordant': 57, 'non_tied': 109, 'within_query_agreement': 0.5229357798165137}
+ramen {'pairs': 71, 'best': 0.5691896007603254, 'top1': 0.35532434231223514, 'concordant': 65, 'non_tied': 119, 'within_query_agreement': 0.5462184873949579}
+figurines {'pairs': 56, 'best': 0.7580471224112786, 'top1': 0.5583895672520962, 'concordant': 37, 'non_tied': 51, 'within_query_agreement': 0.7254901960784313}
+waldo_kitchen {'pairs': 22, 'best': 0.600249013020702, 'top1': 0.3806275879698445, 'concordant': 4, 'non_tied': 5, 'within_query_agreement': 0.8}

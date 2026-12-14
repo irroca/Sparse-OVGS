@@ -1,0 +1,59 @@
+{
+  "scene": "figurines",
+  "geometry": "outputs/figurines/stereo6.npz",
+  "seed": 0,
+  "views": 6,
+  "ids": [
+    11,
+    114,
+    217,
+    63,
+    166,
+    264
+  ],
+  "n_points": 60000,
+  "median_spacing": 0.01868695666964426,
+  "steps": 1200,
+  "depth_weight": 0.0,
+  "fit_s": 6.167720532044768,
+  "trace": [
+    {
+      "step": 1,
+      "frame": 264,
+      "loss": 0.5758696794509888,
+      "sample_psnr": 5.1221089363098145
+    },
+    {
+      "step": 250,
+      "frame": 11,
+      "loss": 0.030216220766305923,
+      "sample_psnr": 27.565391540527344
+    },
+    {
+      "step": 500,
+      "frame": 63,
+      "loss": 0.026620369404554367,
+      "sample_psnr": 29.458139419555664
+    },
+    {
+      "step": 750,
+      "frame": 11,
+      "loss": 0.01325323898345232,
+      "sample_psnr": 34.68165588378906
+    },
+    {
+      "step": 1000,
+      "frame": 63,
+      "loss": 0.014699028804898262,
+      "sample_psnr": 33.37349319458008
+    },
+    {
+      "step": 1200,
+      "frame": 63,
+      "loss": 0.016720108687877655,
+      "sample_psnr": 32.877994537353516
+    }
+  ],
+  "train_psnr": 31.438398996988933,
+  "peak_allocated_gib": 0.09253120422363281
+}

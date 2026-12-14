@@ -1,0 +1,31 @@
+/workspace/sparse-ovgs-20261212/.venv/lib/python3.12/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+figurines old6 text soft3 56 57.11 42.44 39.43
+figurines old6 text dual_pull 56 58.42 40.83 40.87
+figurines old6 text dual 56 58.39 43.35 42.7
+figurines old6 click direct 17 89.79 60.93 57.18
+figurines old6 click sam 17 84.32 55.42 54.17
+figurines old6 click mask_pull 17 86.69 58.46 56.11
+figurines old6 click point_pull 17 86.56 57.63 55.63
+figurines old6 click mask_contrast 17 85.63 45.89 41.75
+figurines old6 click point_contrast 17 78.44 42.18 38.51
+figurines old6 click mask_dual_pull 17 89.0 59.9 55.81
+figurines old6 click point_dual_pull 17 88.74 52.21 47.9
+figurines old6 click mask_dual 17 87.16 55.3 53.62
+figurines old6 click point_dual 17 77.82 50.4 49.7
+figurines old12 text soft3 56 61.72 47.61 45.81
+figurines old12 text dual_pull 56 62.97 44.74 44.57
+figurines old12 text dual 56 62.25 45.68 46.36
+figurines old12 click direct 17 94.0 70.89 70.83
+figurines old12 click sam 17 87.47 62.69 62.73
+figurines old12 click mask_pull 17 87.38 61.38 59.37
+figurines old12 click point_pull 17 87.61 61.63 59.9
+figurines old12 click mask_contrast 17 93.36 51.24 41.95
+figurines old12 click point_contrast 17 89.18 45.89 37.06
+figurines old12 click mask_dual_pull 17 92.14 62.97 60.68
+figurines old12 click point_dual_pull 17 92.64 64.36 61.49
+figurines old12 click mask_dual 17 94.82 64.86 62.79
+figurines old12 click point_dual 17 85.31 53.64 51.92
+figurines new12 text soft3 56 67.67 47.93 45.73
+figurines new12 text dual_pull 56 68.6 51.42 47.58
+figurines new12 text dual 56 68.95 53.21 48.98

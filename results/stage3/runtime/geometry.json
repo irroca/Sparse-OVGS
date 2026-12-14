@@ -1,0 +1,14 @@
+{
+  "scale": 1.0830317060760672,
+  "median_baseline": 1.164563536643982,
+  "views": 6,
+  "points": 60000,
+  "predicted": true,
+  "seed": 0,
+  "drop_quantile": 0.2,
+  "offload": true,
+  "peak_allocated_gib": 3.266254425048828,
+  "height": 378,
+  "width": 504,
+  "elapsed_s": 18.972304739058018
+}

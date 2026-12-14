@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "name": "frame_00012.jpg",
+      "sha256": "b5ea097665ab28ec9eb922202d9f861ad3d7fa202c18ca07aa5715f3e0200153"
+    },
+    {
+      "name": "frame_00064.jpg",
+      "sha256": "8055eeee3dbf6815a278de5234f26a33b2675bfacaa4623663f93c87436724be"
+    },
+    {
+      "name": "frame_00115.jpg",
+      "sha256": "72ca48cd17a77bc7a9d3fd2cbec6ee5cc55003c7201acbdb85510d569e8ae01d"
+    },
+    {
+      "name": "frame_00167.jpg",
+      "sha256": "f31804e813541e02581528a6943cb93e671d255d9f8896982d9a4209c315015f"
+    },
+    {
+      "name": "frame_00218.jpg",
+      "sha256": "a78567decdc48f66c03cc8d6a054166b34896f26b96e89bcb280dfbbca059680"
+    },
+    {
+      "name": "frame_00265.jpg",
+      "sha256": "a86a829bcbb59e6c0f5fba6003fc4858e016bb039c28e21ed05ba22078b560a7"
+    }
+  ],
+  "seed": 0,
+  "max_points": 60000,
+  "drop_quantile": 0.2,
+  "width": 504,
+  "backend": "VGGT-1B"
+}

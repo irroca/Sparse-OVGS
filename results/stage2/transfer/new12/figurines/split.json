@@ -1,0 +1,43 @@
+{
+  "scene": "figurines",
+  "width": 504,
+  "height": 372,
+  "registered": 299,
+  "train": [
+    "frame_00002.png",
+    "frame_00121.png",
+    "frame_00213.png",
+    "frame_00059.png",
+    "frame_00174.png",
+    "frame_00257.png",
+    "frame_00050.png",
+    "frame_00078.png",
+    "frame_00134.png",
+    "frame_00205.png",
+    "frame_00238.png",
+    "frame_00277.png"
+  ],
+  "test": [
+    "frame_00041.png",
+    "frame_00105.png",
+    "frame_00152.png",
+    "frame_00195.png"
+  ],
+  "camera_source": "provided full-sequence COLMAP calibration only",
+  "guard": 2,
+  "seed": 20261213,
+  "original_train": [
+    "frame_00012.png",
+    "frame_00115.png",
+    "frame_00218.png",
+    "frame_00064.png",
+    "frame_00167.png",
+    "frame_00265.png",
+    "frame_00035.png",
+    "frame_00087.png",
+    "frame_00138.png",
+    "frame_00190.png",
+    "frame_00241.png",
+    "frame_00288.png"
+  ]
+}

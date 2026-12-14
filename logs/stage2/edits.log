@@ -1,0 +1,2 @@
+{'query': 'spoon', 'method': 'joint', 'action': 'recolor', 'color': [30, 200, 255], 'threshold': 0.5, 'selected': 3018, 'total': 60000, 'views': [9, 46, 93, 30, 72, 109, 17, 38, 54, 85, 101, 122], 'run': 'outputs/ramen/vggt12_s0_d0'}
+{'query': 'spoon', 'method': 'confidence', 'action': 'recolor', 'color': [30, 200, 255], 'threshold': 0.5, 'selected': 1628, 'total': 60000, 'views': [9, 46, 93, 30, 72, 109, 17, 38, 54, 85, 101, 122], 'run': 'outputs/ramen/vggt12_s0_d0'}

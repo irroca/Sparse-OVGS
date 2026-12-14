@@ -1,0 +1,95 @@
+{'step': 1, 'frame': 34, 'loss': 0.23680680990219116, 'sample_psnr': 13.478363990783691}
+{'step': 250, 'frame': 287, 'loss': 0.21782462298870087, 'sample_psnr': 13.962749481201172}
+{'step': 500, 'frame': 63, 'loss': 0.05987311899662018, 'sample_psnr': 23.930419921875}
+{'step': 750, 'frame': 11, 'loss': 0.028585262596607208, 'sample_psnr': 28.449054718017578}
+{'step': 1000, 'frame': 11, 'loss': 0.02339079976081848, 'sample_psnr': 29.425701141357422}
+{'step': 1200, 'frame': 137, 'loss': 0.02142122946679592, 'sample_psnr': 32.37382507324219}
+train PSNR 27.72480042775472 elapsed 6.114902879111469
+{
+  "scene": "figurines",
+  "train_views": 12,
+  "test_views": 4,
+  "threshold": 0.5,
+  "queries": [
+    "bag",
+    "green apple",
+    "green toy chair",
+    "jake",
+    "miffy",
+    "old camera",
+    "pikachu",
+    "pink ice cream",
+    "pirate hat",
+    "porcelain hand",
+    "pumpkin",
+    "red apple",
+    "red toy chair",
+    "rubber duck with buoy",
+    "rubber duck with hat",
+    "rubics cube",
+    "spatula",
+    "tesla door handle",
+    "toy cat statue",
+    "toy elephant",
+    "waldo"
+  ],
+  "psnr": 11.939249277114868,
+  "results": {
+    "equal_3": {
+      "pairs": 56,
+      "iou": 0.0525493826124459,
+      "hit_box": 0.35714285714285715,
+      "hit_mask": 0.3392857142857143,
+      "precision": 0.24553306042325101,
+      "recall": 0.05473823208837595,
+      "empty": 0.5357142857142857
+    },
+    "visibility_3": {
+      "pairs": 56,
+      "iou": 0.0800945122161392,
+      "hit_box": 0.32142857142857145,
+      "hit_mask": 0.30357142857142855,
+      "precision": 0.25435888779791344,
+      "recall": 0.08762320735146112,
+      "empty": 0.44642857142857145
+    },
+    "equal_6": {
+      "pairs": 56,
+      "iou": 0.048148657372779305,
+      "hit_box": 0.42857142857142855,
+      "hit_mask": 0.39285714285714285,
+      "precision": 0.22135433764344967,
+      "recall": 0.04891864454644329,
+      "empty": 0.6607142857142857
+    },
+    "visibility_6": {
+      "pairs": 56,
+      "iou": 0.07141492662630791,
+      "hit_box": 0.35714285714285715,
+      "hit_mask": 0.2857142857142857,
+      "precision": 0.21010813959405988,
+      "recall": 0.08230432205488704,
+      "empty": 0.39285714285714285
+    },
+    "equal_12": {
+      "pairs": 56,
+      "iou": 0.026533832197882225,
+      "hit_box": 0.5535714285714286,
+      "hit_mask": 0.5357142857142857,
+      "precision": 0.2108216626150799,
+      "recall": 0.02659341790451832,
+      "empty": 0.7678571428571429
+    },
+    "visibility_12": {
+      "pairs": 56,
+      "iou": 0.06369675909180458,
+      "hit_box": 0.48214285714285715,
+      "hit_mask": 0.42857142857142855,
+      "precision": 0.2687165894123086,
+      "recall": 0.06798006976380444,
+      "empty": 0.5714285714285714
+    }
+  },
+  "elapsed_s": 9.506097943987697,
+  "peak_allocated_gib": 0.5761713981628418
+}

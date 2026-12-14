@@ -1,0 +1,44 @@
+{
+  "scene": "waldo_kitchen",
+  "width": 504,
+  "height": 371,
+  "registered": 187,
+  "train": [
+    "frame_00001.png",
+    "frame_00077.png",
+    "frame_00128.png",
+    "frame_00031.png",
+    "frame_00109.png",
+    "frame_00165.png",
+    "frame_00027.png",
+    "frame_00043.png",
+    "frame_00083.png",
+    "frame_00124.png",
+    "frame_00158.png",
+    "frame_00178.png"
+  ],
+  "test": [
+    "frame_00053.png",
+    "frame_00066.png",
+    "frame_00089.png",
+    "frame_00140.png",
+    "frame_00154.png"
+  ],
+  "camera_source": "provided full-sequence COLMAP calibration only",
+  "guard": 2,
+  "seed": 20261213,
+  "original_train": [
+    "frame_00007.png",
+    "frame_00072.png",
+    "frame_00132.png",
+    "frame_00035.png",
+    "frame_00104.png",
+    "frame_00170.png",
+    "frame_00021.png",
+    "frame_00048.png",
+    "frame_00086.png",
+    "frame_00118.png",
+    "frame_00150.png",
+    "frame_00184.png"
+  ]
+}

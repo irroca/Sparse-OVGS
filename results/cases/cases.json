@@ -1,0 +1,434 @@
+[
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "visibility_3",
+    "iou": 0.5576900954791212,
+    "file": "0_visibility_3.jpg"
+  },
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "visibility_6",
+    "iou": 0.4826606026151222,
+    "file": "0_visibility_6.jpg"
+  },
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "visibility_12",
+    "iou": 0.0009203865623561896,
+    "file": "0_visibility_12.jpg"
+  },
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "confidence_12",
+    "iou": 0.09353428439944776,
+    "file": "0_confidence_12.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "visibility_3",
+    "iou": 0.12234042553191489,
+    "file": "1_visibility_3.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "visibility_6",
+    "iou": 0.035940803382663845,
+    "file": "1_visibility_6.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "visibility_12",
+    "iou": 0.004030452306314375,
+    "file": "1_visibility_12.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "confidence_12",
+    "iou": 0.11626838235294118,
+    "file": "1_confidence_12.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "visibility_3",
+    "iou": 0.017191977077363897,
+    "file": "2_visibility_3.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "visibility_6",
+    "iou": 0.016206860379733557,
+    "file": "2_visibility_6.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "visibility_12",
+    "iou": 0.10548960655227826,
+    "file": "2_visibility_12.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "confidence_12",
+    "iou": 0.04907120743034056,
+    "file": "2_confidence_12.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "visibility_3",
+    "iou": 0.3405698778833107,
+    "file": "3_visibility_3.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "visibility_6",
+    "iou": 0.34637745974955275,
+    "file": "3_visibility_6.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "visibility_12",
+    "iou": 0.5055377799655427,
+    "file": "3_visibility_12.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "confidence_12",
+    "iou": 0.7289141726440762,
+    "file": "3_confidence_12.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "visibility_3",
+    "iou": 0.7244344737334081,
+    "file": "4_visibility_3.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "visibility_6",
+    "iou": 0.4496891996891997,
+    "file": "4_visibility_6.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "visibility_12",
+    "iou": 0.00019425019425019425,
+    "file": "4_visibility_12.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "confidence_12",
+    "iou": 0.0,
+    "file": "4_confidence_12.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "visibility_3",
+    "iou": 0.0,
+    "file": "5_visibility_3.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "visibility_6",
+    "iou": 0.04670528602461984,
+    "file": "5_visibility_6.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "visibility_12",
+    "iou": 0.2083725305738476,
+    "file": "5_visibility_12.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "confidence_12",
+    "iou": 0.41818181818181815,
+    "file": "5_confidence_12.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "visibility_3",
+    "iou": 0.43951334162864647,
+    "file": "6_visibility_3.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "visibility_6",
+    "iou": 0.4188630095004597,
+    "file": "6_visibility_6.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "visibility_12",
+    "iou": 0.004822720371528088,
+    "file": "6_visibility_12.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "confidence_12",
+    "iou": 0.053444572939038495,
+    "file": "6_confidence_12.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "visibility_3",
+    "iou": 0.8899844317592112,
+    "file": "7_visibility_3.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "visibility_6",
+    "iou": 0.8625265392781316,
+    "file": "7_visibility_6.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "visibility_12",
+    "iou": 0.8832271762208068,
+    "file": "7_visibility_12.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "confidence_12",
+    "iou": 0.8832271762208068,
+    "file": "7_confidence_12.jpg"
+  },
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "vggt_visibility_12",
+    "iou": 0.0,
+    "file": "0_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 0,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "tea in a glass",
+    "method": "vggt_confidence_12",
+    "iou": 0.34537873523280055,
+    "file": "0_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "vggt_visibility_12",
+    "iou": 0.5159574468085106,
+    "file": "1_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 1,
+    "scene": "teatime",
+    "frame": 107,
+    "query": "bag of cookies",
+    "method": "vggt_confidence_12",
+    "iou": 0.8864836325237593,
+    "file": "1_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "vggt_visibility_12",
+    "iou": 0.29253123452033686,
+    "file": "2_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 2,
+    "scene": "teatime",
+    "frame": 2,
+    "query": "sheep",
+    "method": "vggt_confidence_12",
+    "iou": 0.31479589092669286,
+    "file": "2_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "vggt_visibility_12",
+    "iou": 0.4792243767313019,
+    "file": "3_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 3,
+    "scene": "figurines",
+    "frame": 105,
+    "query": "green apple",
+    "method": "vggt_confidence_12",
+    "iou": 0.7178229385657556,
+    "file": "3_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "vggt_visibility_12",
+    "iou": 0.0,
+    "file": "4_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 4,
+    "scene": "ramen",
+    "frame": 128,
+    "query": "spoon",
+    "method": "vggt_confidence_12",
+    "iou": 0.0007777561734396267,
+    "file": "4_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "vggt_visibility_12",
+    "iou": 0.23150151449588924,
+    "file": "5_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 5,
+    "scene": "ramen",
+    "frame": 65,
+    "query": "chopsticks",
+    "method": "vggt_confidence_12",
+    "iou": 0.7781173594132029,
+    "file": "5_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "vggt_visibility_12",
+    "iou": 0.3837587464275155,
+    "file": "6_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 6,
+    "scene": "waldo_kitchen",
+    "frame": 140,
+    "query": "plate",
+    "method": "vggt_confidence_12",
+    "iou": 0.5356659905341447,
+    "file": "6_vggt_confidence_12.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "vggt_visibility_12",
+    "iou": 0.8599182004089979,
+    "file": "7_vggt_visibility_12.jpg"
+  },
+  {
+    "case": 7,
+    "scene": "teatime",
+    "frame": 140,
+    "query": "apple",
+    "method": "vggt_confidence_12",
+    "iou": 0.8938428874734607,
+    "file": "7_vggt_confidence_12.jpg"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "scene": "figurines",
+  "geometry": "outputs/figurines/vggt6.npz",
+  "seed": 0,
+  "views": 6,
+  "ids": [
+    11,
+    114,
+    217,
+    63,
+    166,
+    264
+  ],
+  "n_points": 60000,
+  "median_spacing": 0.03762737934296733,
+  "steps": 1200,
+  "depth_weight": 0.0,
+  "fit_s": 10.852143547963351,
+  "trace": [
+    {
+      "step": 1,
+      "frame": 264,
+      "loss": 0.2860834300518036,
+      "sample_psnr": 12.285659790039062
+    },
+    {
+      "step": 250,
+      "frame": 11,
+      "loss": 0.02254490740597248,
+      "sample_psnr": 30.291667938232422
+    },
+    {
+      "step": 500,
+      "frame": 63,
+      "loss": 0.030073348432779312,
+      "sample_psnr": 28.82918930053711
+    },
+    {
+      "step": 750,
+      "frame": 11,
+      "loss": 0.011793892830610275,
+      "sample_psnr": 35.25010681152344
+    },
+    {
+      "step": 1000,
+      "frame": 63,
+      "loss": 0.016902023926377296,
+      "sample_psnr": 32.518917083740234
+    },
+    {
+      "step": 1200,
+      "frame": 63,
+      "loss": 0.01748133823275566,
+      "sample_psnr": 32.40852355957031
+    }
+  ],
+  "train_psnr": 34.09660561879476,
+  "peak_allocated_gib": 0.09104537963867188
+}

@@ -1,0 +1,19 @@
+test_ap_ties (test_consensus.StageTwo.test_ap_ties) ... ok
+test_disjoint_fallback (test_consensus.StageTwo.test_disjoint_fallback) ... ok
+test_fixed_area (test_consensus.StageTwo.test_fixed_area) ... ok
+test_leave_one_out (test_consensus.StageTwo.test_leave_one_out) ... ok
+test_new_split (test_consensus.StageTwo.test_new_split) ... ok
+test_protection (test_consensus.StageTwo.test_protection) ... ok
+test_subset_batched (test_consensus.StageTwo.test_subset_batched) ... ok
+test_top_ties (test_consensus.StageTwo.test_top_ties) ... ok
+test_duplicates (test_pipeline.Invariants.test_duplicates) ... ok
+test_pixel_centers (test_pipeline.Invariants.test_pixel_centers) ... ok
+test_scale (test_pipeline.Invariants.test_scale) ... ok
+test_split (test_pipeline.Invariants.test_split) ... ok
+test_union_and_flat_peak (test_pipeline.Invariants.test_union_and_flat_peak) ... ok
+test_visibility_and_no_support (test_pipeline.Invariants.test_visibility_and_no_support) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.019s
+
+OK

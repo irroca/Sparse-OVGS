@@ -1,0 +1,49 @@
+case,scene,frame,query,method,iou,file
+0,teatime,140,tea in a glass,visibility_3,0.5576900954791212,0_visibility_3.jpg
+0,teatime,140,tea in a glass,visibility_6,0.4826606026151222,0_visibility_6.jpg
+0,teatime,140,tea in a glass,visibility_12,0.0009203865623561896,0_visibility_12.jpg
+0,teatime,140,tea in a glass,confidence_12,0.09353428439944776,0_confidence_12.jpg
+1,teatime,107,bag of cookies,visibility_3,0.12234042553191489,1_visibility_3.jpg
+1,teatime,107,bag of cookies,visibility_6,0.035940803382663845,1_visibility_6.jpg
+1,teatime,107,bag of cookies,visibility_12,0.004030452306314375,1_visibility_12.jpg
+1,teatime,107,bag of cookies,confidence_12,0.11626838235294118,1_confidence_12.jpg
+2,teatime,2,sheep,visibility_3,0.017191977077363897,2_visibility_3.jpg
+2,teatime,2,sheep,visibility_6,0.016206860379733557,2_visibility_6.jpg
+2,teatime,2,sheep,visibility_12,0.10548960655227826,2_visibility_12.jpg
+2,teatime,2,sheep,confidence_12,0.04907120743034056,2_confidence_12.jpg
+3,figurines,105,green apple,visibility_3,0.3405698778833107,3_visibility_3.jpg
+3,figurines,105,green apple,visibility_6,0.34637745974955275,3_visibility_6.jpg
+3,figurines,105,green apple,visibility_12,0.5055377799655427,3_visibility_12.jpg
+3,figurines,105,green apple,confidence_12,0.7289141726440762,3_confidence_12.jpg
+4,ramen,128,spoon,visibility_3,0.7244344737334081,4_visibility_3.jpg
+4,ramen,128,spoon,visibility_6,0.4496891996891997,4_visibility_6.jpg
+4,ramen,128,spoon,visibility_12,0.00019425019425019425,4_visibility_12.jpg
+4,ramen,128,spoon,confidence_12,0.0,4_confidence_12.jpg
+5,ramen,65,chopsticks,visibility_3,0.0,5_visibility_3.jpg
+5,ramen,65,chopsticks,visibility_6,0.04670528602461984,5_visibility_6.jpg
+5,ramen,65,chopsticks,visibility_12,0.2083725305738476,5_visibility_12.jpg
+5,ramen,65,chopsticks,confidence_12,0.41818181818181815,5_confidence_12.jpg
+6,waldo_kitchen,140,plate,visibility_3,0.43951334162864647,6_visibility_3.jpg
+6,waldo_kitchen,140,plate,visibility_6,0.4188630095004597,6_visibility_6.jpg
+6,waldo_kitchen,140,plate,visibility_12,0.004822720371528088,6_visibility_12.jpg
+6,waldo_kitchen,140,plate,confidence_12,0.053444572939038495,6_confidence_12.jpg
+7,teatime,140,apple,visibility_3,0.8899844317592112,7_visibility_3.jpg
+7,teatime,140,apple,visibility_6,0.8625265392781316,7_visibility_6.jpg
+7,teatime,140,apple,visibility_12,0.8832271762208068,7_visibility_12.jpg
+7,teatime,140,apple,confidence_12,0.8832271762208068,7_confidence_12.jpg
+0,teatime,140,tea in a glass,vggt_visibility_12,0.0,0_vggt_visibility_12.jpg
+0,teatime,140,tea in a glass,vggt_confidence_12,0.34537873523280055,0_vggt_confidence_12.jpg
+1,teatime,107,bag of cookies,vggt_visibility_12,0.5159574468085106,1_vggt_visibility_12.jpg
+1,teatime,107,bag of cookies,vggt_confidence_12,0.8864836325237593,1_vggt_confidence_12.jpg
+2,teatime,2,sheep,vggt_visibility_12,0.29253123452033686,2_vggt_visibility_12.jpg
+2,teatime,2,sheep,vggt_confidence_12,0.31479589092669286,2_vggt_confidence_12.jpg
+3,figurines,105,green apple,vggt_visibility_12,0.4792243767313019,3_vggt_visibility_12.jpg
+3,figurines,105,green apple,vggt_confidence_12,0.7178229385657556,3_vggt_confidence_12.jpg
+4,ramen,128,spoon,vggt_visibility_12,0.0,4_vggt_visibility_12.jpg
+4,ramen,128,spoon,vggt_confidence_12,0.0007777561734396267,4_vggt_confidence_12.jpg
+5,ramen,65,chopsticks,vggt_visibility_12,0.23150151449588924,5_vggt_visibility_12.jpg
+5,ramen,65,chopsticks,vggt_confidence_12,0.7781173594132029,5_vggt_confidence_12.jpg
+6,waldo_kitchen,140,plate,vggt_visibility_12,0.3837587464275155,6_vggt_visibility_12.jpg
+6,waldo_kitchen,140,plate,vggt_confidence_12,0.5356659905341447,6_vggt_confidence_12.jpg
+7,teatime,140,apple,vggt_visibility_12,0.8599182004089979,7_vggt_visibility_12.jpg
+7,teatime,140,apple,vggt_confidence_12,0.8938428874734607,7_vggt_confidence_12.jpg

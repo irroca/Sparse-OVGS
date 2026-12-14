@@ -1,0 +1,59 @@
+{
+  "scene": "ycbv_50",
+  "geometry": "outputs/stage4/ycbv_50/vggt6.npz",
+  "seed": 0,
+  "views": 6,
+  "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_points": 60000,
+  "median_spacing": 0.002591291502397575,
+  "steps": 1200,
+  "depth_weight": 0.0,
+  "fit_s": 6.800706390291452,
+  "trace": [
+    {
+      "step": 1,
+      "frame": 5,
+      "loss": 0.24603307247161865,
+      "sample_psnr": 13.9033784866333
+    },
+    {
+      "step": 250,
+      "frame": 0,
+      "loss": 0.10860635340213776,
+      "sample_psnr": 18.56559944152832
+    },
+    {
+      "step": 500,
+      "frame": 3,
+      "loss": 0.07798759639263153,
+      "sample_psnr": 22.207138061523438
+    },
+    {
+      "step": 750,
+      "frame": 0,
+      "loss": 0.06955345720052719,
+      "sample_psnr": 22.221519470214844
+    },
+    {
+      "step": 1000,
+      "frame": 3,
+      "loss": 0.06814876198768616,
+      "sample_psnr": 22.89238739013672
+    },
+    {
+      "step": 1200,
+      "frame": 3,
+      "loss": 0.0670945793390274,
+      "sample_psnr": 23.000776290893555
+    }
+  ],
+  "train_psnr": 22.64268620808919,
+  "peak_allocated_gib": 0.09370136260986328
+}

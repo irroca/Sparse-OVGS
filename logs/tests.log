@@ -1,0 +1,11 @@
+test_duplicates (test_pipeline.Invariants.test_duplicates) ... ok
+test_pixel_centers (test_pipeline.Invariants.test_pixel_centers) ... ok
+test_scale (test_pipeline.Invariants.test_scale) ... ok
+test_split (test_pipeline.Invariants.test_split) ... ok
+test_union_and_flat_peak (test_pipeline.Invariants.test_union_and_flat_peak) ... ok
+test_visibility_and_no_support (test_pipeline.Invariants.test_visibility_and_no_support) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK

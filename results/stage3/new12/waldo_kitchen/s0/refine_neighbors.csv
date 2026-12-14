@@ -1,0 +1,7 @@
+channel,method,frame,query,neighbor,edit_bleed,area,base_area,area_tie,target_pixels,neighbor_pixels,target_recall,neighbor_coverage,equal_target_recall,equal_neighbor_coverage
+text,soft3,frame_00140.png,dark cup,frog cup,0.0,234,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,soft3,frame_00140.png,frog cup,dark cup,0.0,427,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,dual_pull,frame_00140.png,dark cup,frog cup,0.0,105,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,dual_pull,frame_00140.png,frog cup,dark cup,0.0,388,427,0,6939,7871,0.0,0.0,0.0,0.0
+text,dual,frame_00140.png,dark cup,frog cup,0.0,131,234,0,7871,6939,0.0,0.0,0.0,0.0
+text,dual,frame_00140.png,frog cup,dark cup,0.0,419,427,0,6939,7871,0.0,0.0,0.0,0.0

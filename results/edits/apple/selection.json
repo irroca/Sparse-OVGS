@@ -1,0 +1,27 @@
+{
+  "query": "apple",
+  "action": "recolor",
+  "color": [
+    30,
+    200,
+    255
+  ],
+  "threshold": 0.5,
+  "selected": 513,
+  "total": 60000,
+  "views": [
+    10,
+    69,
+    123,
+    39,
+    94,
+    158,
+    27,
+    57,
+    81,
+    111,
+    146,
+    170
+  ],
+  "run": "outputs/teatime/stereo12_s0_d0"
+}

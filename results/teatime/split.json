@@ -1,0 +1,31 @@
+{
+  "scene": "teatime",
+  "width": 504,
+  "height": 372,
+  "registered": 177,
+  "train": [
+    "frame_00011.png",
+    "frame_00070.png",
+    "frame_00124.png",
+    "frame_00040.png",
+    "frame_00095.png",
+    "frame_00162.png",
+    "frame_00028.png",
+    "frame_00058.png",
+    "frame_00082.png",
+    "frame_00112.png",
+    "frame_00147.png",
+    "frame_00174.png"
+  ],
+  "test": [
+    "frame_00002.png",
+    "frame_00025.png",
+    "frame_00043.png",
+    "frame_00107.png",
+    "frame_00129.png",
+    "frame_00140.png"
+  ],
+  "camera_source": "provided full-sequence COLMAP calibration only",
+  "guard": 2,
+  "seed": null
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语义融合实验 · LERF-OVS</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ef;color:#1e2827;margin:0;font-family:system-ui,"PingFang SC",sans-serif;line-height:1.65}main{width:min(1160px,93%);margin:40px auto 70px}header{border-top:3px solid #193637;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;color:#275758;letter-spacing:.05em;font-size:13px}h1{font-size:clamp(25px,3vw,38px);line-height:1.23;letter-spacing:-.035em;margin:32px 0 10px}p{margin:6px 0;color:#4b605e}label{font-size:13px;font-weight:600;display:block}select{background:#fff;color:inherit;font:inherit;font-weight:500;padding:10px 28px 10px 12px;border:1px solid #b7c3bd;border-radius:6px;width:100%;margin-top:7px}section{display:grid;grid-template-columns:1fr 1fr;gap:22px}.controls{margin:24px 0 10px;display:flex;gap:22px;align-items:end;flex-wrap:wrap}.controls label{flex:1;min-width:min(260px,100%)}.legend{font-size:13px;padding-bottom:7px}article{min-width:0;padding-top:8px}figure{margin:14px 0 0;position:relative}img{width:100%;display:block;border-radius:5px}figcaption{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}b{font-weight:650}strong{color:#005f61;font-size:26px}footer{border-top:1px solid #c8cfca;font-size:13px;margin-top:24px;padding-top:15px}small{font-size:13px;color:#536664}a{color:#036163}details{margin-top:25px}summary{font-weight:600;cursor:pointer}details img{max-width:1008px;margin:16px 0} @media(max-width:720px){section{grid-template-columns:1fr}main{margin-top:18px}.controls{gap:10px}header{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>稀疏视角下的开放词汇 3DGS</b><span>LERF-OVS　 /　留出视角实验　 /　种子 0</span><a href="stage2/index.html">第二阶段 · 查看 208 组候选重排对照 →</a></header>
+<h1>增加语义视角，选中的物体会更准吗？</h1>
+<p>选择一个查询，对比同一留出画面上的两种预测。所有配置都用 12 张训练图建立几何。</p>
+<div class="controls">
+<label>查询与留出帧<select id="sample"></select></label>
+<div class="legend">黄色轮廓表示人工标注　 ·　 青色填充表示预测区域</div>
+</div>
+<section>
+<article><label>对照组<select id="left"></select></label><figure><img id="left-image" alt=""><figcaption id="left-label"></figcaption></figure></article>
+<article><label>实验组<select id="right"></select></label><figure><img id="right-image" alt=""><figcaption id="right-label"></figcaption></figure></article>
+</section>
+<p id="delta" aria-live="polite"></p>
+<details><summary>查看高斯改色实验</summary>
+<p>以 apple 为查询，固定一次选中的高斯集合，将它改为青色并重新渲染。左侧为改色前，右侧为改色后。影像来自传统几何模型。</p>
+<img src="edits/apple/frame_00140.png" alt="苹果改色，Teatime 第 140 帧">
+<img src="edits/apple/frame_00002.png" alt="同一组高斯改色，Teatime 第 2 帧">
+</details>
+<footer>
+<p>叠加底图是原始留出图，分割得分来自三维高斯渲染。阈值固定为 0.5。同名掩码取并集，得分为当前帧和查询的二维 IoU。</p>
+<p>案例为人工挑选的成功与失败示例，不能代表平均表现。<a href="all.csv">查看全部实验数据</a>　·　<a href="macro.csv">查看三次训练汇总</a></p>
+</footer>
+</main>
+<script>
+const data=CASE_DATA
+const labels={visibility_3:'传统几何 · 3 个语义视角',visibility_6:'传统几何 · 6 个语义视角',visibility_12:'传统几何 · 12 个语义视角',confidence_12:'传统几何 · 12 个语义视角 + CLIP 加权',vggt_visibility_12:'VGGT 几何 · 12 个语义视角',vggt_confidence_12:'VGGT 几何 · 12 个语义视角 + CLIP 加权'}
+const get=id=>document.getElementById(id)
+const sample=get('sample')
+const percent=x=>(100*x).toFixed(2)+'%'
+for(const r of data.filter(x=>x.method==='visibility_3'))sample.add(new Option(r.query+'　·　'+r.scene+'　#'+r.frame,r.case))
+for(const side of ['left','right']) {
+  for(const [key,label] of Object.entries(labels))if(data.some(x=>x.method===key))get(side).add(new Option(label,key))
+  get(side).value=side==='left'?'visibility_3':'visibility_12'
+}
+function draw(){
+ const scores=['left','right'].map(side=>{
+  const item=data.find(x=>x.case===Number(sample.value)&&x.method===get(side).value)
+  const image=get(side+'-image')
+  image.src='cases/'+item.file
+  image.alt=item.query+' '+labels[item.method]
+  get(side+'-label').innerHTML='<small>当前画面的 IoU</small><strong>'+percent(item.iou)+'</strong>'
+  return item.iou
+ })
+ const diff=(scores[1]-scores[0])*100
+ get('delta').textContent='实验组与对照组相差 '+(diff>0?'+':'')+diff.toFixed(2)+' 个百分点。'
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',draw))
+draw()
+</script>
+</body>
+</html>

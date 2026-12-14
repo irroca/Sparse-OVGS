@@ -1,0 +1,71 @@
+/workspace/sparse-ovgs-20261212/.venv/lib/python3.12/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+teatime/frame_00002.png cached 33 test-only proposals
+teatime/frame_00025.png cached 45 test-only proposals
+teatime/frame_00043.png cached 29 test-only proposals
+teatime/frame_00107.png cached 47 test-only proposals
+teatime/frame_00129.png cached 42 test-only proposals
+teatime/frame_00140.png cached 33 test-only proposals
+ramen/frame_00006.png cached 30 test-only proposals
+ramen/frame_00024.png cached 24 test-only proposals
+ramen/frame_00060.png cached 22 test-only proposals
+ramen/frame_00065.png cached 23 test-only proposals
+ramen/frame_00081.png cached 32 test-only proposals
+ramen/frame_00119.png cached 35 test-only proposals
+ramen/frame_00128.png cached 36 test-only proposals
+figurines/frame_00041.png cached 41 test-only proposals
+figurines/frame_00105.png cached 57 test-only proposals
+figurines/frame_00152.png cached 42 test-only proposals
+figurines/frame_00195.png cached 55 test-only proposals
+waldo_kitchen/frame_00053.png cached 36 test-only proposals
+waldo_kitchen/frame_00066.png cached 37 test-only proposals
+waldo_kitchen/frame_00089.png cached 29 test-only proposals
+waldo_kitchen/frame_00140.png cached 30 test-only proposals
+waldo_kitchen/frame_00154.png cached 15 test-only proposals
+{
+  "scope": "Post-hoc 2D test RGB only. Oracle selection uses test labels.",
+  "ranking": "Descending raw CLIP cosine, stable ties. IoU ties use smallest 1-based rank. No proposals means zero IoU and blank ranks. Margin requires two proposals.",
+  "by_scene": {
+    "teatime": {
+      "pairs": 59,
+      "top1": 0.6773374487079793,
+      "oracle_top3": 0.7268027425437995,
+      "oracle_top5": 0.786645359349356,
+      "oracle_all": 0.857499476588992
+    },
+    "ramen": {
+      "pairs": 71,
+      "top1": 0.35532434231223514,
+      "oracle_top3": 0.4818155515333295,
+      "oracle_top5": 0.5225085931682499,
+      "oracle_all": 0.5691896007603254
+    },
+    "figurines": {
+      "pairs": 56,
+      "top1": 0.5583895672520962,
+      "oracle_top3": 0.6736092956599139,
+      "oracle_top5": 0.6956729976839334,
+      "oracle_all": 0.7580471224112786
+    },
+    "waldo_kitchen": {
+      "pairs": 22,
+      "top1": 0.3806275879698445,
+      "oracle_top3": 0.516752232451843,
+      "oracle_top5": 0.55022991606703,
+      "oracle_all": 0.600249013020702
+    }
+  },
+  "pooled": {
+    "pairs": 208,
+    "top1": 0.5040123099970839,
+    "oracle_top3": 0.6066391136531071,
+    "oracle_top5": 0.6469852516362148,
+    "oracle_all": 0.7051011918952916
+  },
+  "scene_macro": {
+    "top1": 0.4929197365605388,
+    "oracle_top3": 0.5997449555472215,
+    "oracle_top5": 0.6387642165671423,
+    "oracle_all": 0.6962463031953244
+  }
+}

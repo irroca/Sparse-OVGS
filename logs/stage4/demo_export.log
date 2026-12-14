@@ -1,0 +1,7 @@
+extra large clamp direct 3102 IoU 0.47397292250233425 outside labels 2149
+extra large clamp dual 3582 IoU 0.24022577092511013 outside labels 8142
+extra large clamp supported 1920 IoU 0.4700013482540111 outside labels 1031
+mug direct 2298 IoU 0.5563424813456431 outside labels 2383
+mug dual 1540 IoU 0.7099775425088226 outside labels 710
+mug supported 1394 IoU 0.792875044754744 outside labels 61
+results/stage4/editor/clamp/index.html
